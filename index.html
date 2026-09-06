@@ -3,330 +3,652 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sevgilim Bilge</title>
-  <meta name="description" content="Sevgilim Bilge için sevgi dolu, içten bir aşk sayfası." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bilge & Süleyman · Sonsuz Bir Aşk Masalı</title>
+  <meta name="description" content="Bilge & Süleyman için tasarlanmış lüks, modern ve zamansız aşk sayfası." />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
 
-  <!-- Floating petals -->
-  <div class="petals-container" id="petalsContainer"></div>
-  <div class="sparkle-container" id="sparkleContainer"></div>
+  <!-- Ambient Light / Aurora Mesh -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
 
-  <!-- Cursor glow -->
-  <div class="cursor-glow" id="cursorGlow"></div>
+  <!-- Petals & Stardust Canvas -->
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
 
-  <!-- INTRO OVERLAY -->
-  <div class="intro-overlay" id="introOverlay">
-    <div class="intro-overlay__bg" id="introBackdrop"></div>
-    <div class="intro-overlay__veil"></div>
-    <div class="intro-inner">
-      <div class="intro-panel">
-        <div class="intro-spotlight">
-          <div class="intro-spotlight__photo">
-            <img id="introPhoto" src="" alt="Açılış fotoğrafı" />
-          </div>
+  <!-- Luxury Custom Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- AUDIO ELEMENT (Çoklu Şarkı Çalma Listesi Destekli) -->
+  <audio id="loveSong" preload="auto">
+    <source src="ask.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- FLOATING LUXURY VINYL PLAYER (Apple Music / Turntable Playlist Style) -->
+  <div class="floating-vinyl-player" id="floatingVinylPlayer">
+    <div class="vinyl-record-wrap" id="vinylToggleBtn" title="Bizim Şarkımızı Başlat / Durdur">
+      <div class="vinyl-turntable-arm" id="turntableArm"></div>
+      <div class="vinyl-disc" id="vinylDisc">
+        <div class="vinyl-grooves"></div>
+        <div class="vinyl-center-label">
+          <span class="vinyl-heart">❦</span>
         </div>
-        <div class="intro-copy">
-          <p class="intro-eyebrow">Sana ait küçük bir dünya</p>
-          <h1 class="intro-title">Bilge</h1>
-          <p class="intro-sub">21 Mart'tan beri kalbimin en güzel mevsimi</p>
-          <p class="intro-love-note" id="introLoveNote"></p>
-          <div class="intro-enter" id="introEnter">
-            <span>Hikayemize geç</span>
-            <div class="pulse-ring"></div>
-          </div>
-        </div>
+      </div>
+    </div>
+    <div class="vinyl-info-pill">
+      <div class="vinyl-details">
+        <span class="vinyl-label" id="vinylPlaylistBadge">BİZİM ŞARKIMIZ · 1 / 3</span>
+        <span class="vinyl-song-title" id="vinylSongTitle">Aşkımızın Melodisi</span>
+      </div>
+      <div class="vinyl-wave" id="vinylWave">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+      <div class="vinyl-controls-cluster">
+        <button class="vinyl-nav-btn" id="vinylPrevBtn" title="Önceki Şarkı" aria-label="Önceki Şarkı">
+          <span>‹</span>
+        </button>
+        <button class="vinyl-play-btn" id="vinylPlayAction" aria-label="Oynat / Duraklat" title="Oynat / Duraklat">
+          <span class="play-icon">▶</span>
+        </button>
+        <button class="vinyl-nav-btn" id="vinylNextBtn" title="Sonraki Şarkı" aria-label="Sonraki Şarkı">
+          <span>›</span>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- MUSIC -->
-  <audio id="loveSong" loop preload="auto">
-    <source src="ask.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- INTRO LUXURY CURTAIN (İlk Giriş Karşılaması) -->
+  <aside class="intro-curtain" id="introCurtain" aria-label="Açılış Ekranı">
+    <div class="intro-curtain__backdrop"></div>
+    <div class="intro-curtain__card">
+      <div class="intro-monogram">B & S</div>
+      <p class="intro-tagline">Sana ait özel bir evren</p>
+      <h1 class="intro-couple-title">Bilge <em>&</em> Süleyman</h1>
+      <p class="intro-date-badge">21 Mart 2026 · Sonsuzluğa</p>
+      <p class="intro-quote" id="introQuote">"Sen geldin ve kalbimin en sessiz yeri bayram yeri oldu sevgilim."</p>
 
-  <!-- MAIN -->
-  <main>
+      <button class="intro-enter-btn" id="enterSiteBtn">
+        <span class="enter-btn-text">Aşkımızın Masalına Gir</span>
+        <span class="enter-btn-sparkle">✦</span>
+      </button>
+    </div>
+  </aside>
 
-    <!-- ── HERO ── -->
-    <section class="hero" id="top">
-      <div class="hero-bg-text">BİLGE</div>
-      <div class="hero-content">
-        <div class="hero-copy">
-          <p class="eyebrow">21 Mart 2026 · Sonsuzluğa</p>
-          <h1 class="hero-title">
-            Benim güzel<br />
-            <em>sevgilim</em><br />
-            <span class="hero-name">Bilge.</span>
-          </h1>
-          <p class="hero-quote" id="heroQuote"></p>
-          <p class="hero-desc">
-            Seninle geçen her gün, içimdeki en sessiz ve en güzel sesi biraz daha duyuyor gibiyim.
-            Bu sayfa, sana duyduğum her şeyin yaşayan bir aynası.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#counter">Süreyi Gör ✨</a>
-            <a class="btn btn-ghost" href="#gallery">Anılarımız 📸</a>
+  <!-- MAIN WRAPPER -->
+  <main class="page-container">
+
+    <!-- ══ NAVIGATION ══ -->
+    <header class="luxury-nav">
+      <div class="nav-logo">
+        <span class="logo-serif">Bilge</span>
+        <span class="logo-heart">♥</span>
+        <span class="logo-serif">Süleyman</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#counter">Zamanımız</a>
+        <a href="#proposalSection">Evlilik Teklifimiz 💍</a>
+        <a href="#happinessSection">Neden Çok Mutluyum?</a>
+        <a href="#letterSection">Aşk Mektubu</a>
+        <a href="#gallery">Anılarımız</a>
+        <a href="#cinema">Sinema</a>
+        <a href="#timeline">İlklerimiz</a>
+      </nav>
+      <div class="nav-proposal-badge">
+        <span class="ring-sparkle">💍</span>
+        <span class="proposal-date-text">26.06.2026 · "Evet!"</span>
+      </div>
+    </header>
+
+    <!-- ══ HERO SECTION ══ -->
+    <section class="hero-editorial" id="top">
+      <div class="hero-watermark">BİLGE</div>
+
+      <div class="hero-grid">
+        <div class="hero-copy-col">
+          <div class="hero-chip">
+            <span class="chip-star">✦</span>
+            <span>21 Mart 2026’dan Beri Aşkla</span>
           </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-frame-wrap">
-            <div class="hero-frame-deco"></div>
-            <div class="hero-frame">
-              <img id="heroImg" class="image-switch" src="" alt="Biz" />
-              <div class="hero-frame-shine"></div>
+
+          <h1 class="hero-main-heading">
+            Benim en güzel<br />
+            <em>ve en zarif</em><br />
+            <span class="gradient-text">Sevgilim Bilge.</span>
+          </h1>
+
+          <p class="hero-poetic-lead" id="heroPoeticQuote">
+            "Seninle geçen her gün, içimdeki en sessiz ve en güzel sesi biraz daha duyuyor gibiyim. Bu sayfa, sana duyduğum her şeyin yaşayan bir aynası."
+          </p>
+
+          <div class="hero-button-group">
+            <a href="#counter" class="btn-luxury-primary">
+              <span>Zamanımızın Kalp Atışı</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+            <a href="#letterSection" class="btn-luxury-glass">
+              <span>Mektubunu Oku 💌</span>
+            </a>
+          </div>
+
+          <div class="hero-stats-strip">
+            <div class="h-stat-item">
+              <span class="stat-number" id="heroBadgeDays">0</span>
+              <span class="stat-caption">Gündür Beraberiz</span>
+            </div>
+            <div class="h-stat-divider"></div>
+            <div class="h-stat-item">
+              <span class="stat-number">∞</span>
+              <span class="stat-caption">Sonsuz Sevgiyle</span>
+            </div>
+            <div class="h-stat-divider"></div>
+            <div class="h-stat-item">
+              <span class="stat-number">60+</span>
+              <span class="stat-caption">Ölümsüz Anı & Video</span>
             </div>
           </div>
-          <div class="hero-floaters" id="heroFloaters"></div>
-          <div class="hero-badge">
-            <span>💕</span>
-            <p>Beraber</p>
-            <strong id="badgeDays">0</strong>
-            <p>gündür</p>
+        </div>
+
+        <div class="hero-visual-col">
+          <div class="hero-portrait-card" id="heroPortrait">
+            <div class="portrait-glass-frame">
+              <div class="portrait-inner">
+                <img id="heroImg" src="" alt="Bilge & Süleyman" class="hero-photo" />
+                <div class="portrait-overlay"></div>
+                <div class="portrait-caption">
+                  <span class="caption-date">21 Mart 2026</span>
+                  <span class="caption-title">Kalbimin Tek Sahibi</span>
+                </div>
+              </div>
+            </div>
+            <div class="floating-badge-love">
+              <span class="badge-icon">💖</span>
+              <div class="badge-text">
+                <strong>İyi ki varsın</strong>
+                <small>Güzel sevgilim</small>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="scroll-hint">
-        <span>Aşağı kaydır</span>
-        <div class="scroll-arrow"></div>
-      </div>
     </section>
 
-    <!-- ── OUR SONG ── -->
-    <section class="song-section">
-      <div class="song-card reveal">
-        <div class="song-copy">
-          <div class="section-label">🎵 Bizim Şarkımız</div>
-          <h2 class="section-title">Bu şarkı çalınca<br /><em>aklıma hep sen geliyorsun.</em></h2>
-          <p class="song-text">
-            Bazen bir şarkı sadece müzik olmaz sevgilim. İçinde seni düşünürüm, seni özlerim,
-            sana sarılmak isterim. Bu şarkı da benim için tam olarak öyle.
-          </p>
-          <p class="song-note" id="songNote"></p>
-          <div class="song-controls">
-            <button class="song-toggle" id="songToggle" type="button">Müziği Çal</button>
-            <p class="song-status" id="songStatus">Sayfaya dokununca veya aşağı kaydırınca şarkı başlasın istedim sevgilim.</p>
-          </div>
+    <!-- ══ WHISPER PILL (Bana Bir Neden Fısılda) ══ -->
+    <section class="whisper-banner">
+      <div class="whisper-card">
+        <div class="whisper-icon">❦</div>
+        <div class="whisper-content">
+          <span class="whisper-sub">SANA KÜÇÜK BİR FISILTI</span>
+          <p class="whisper-text" id="whisperText">"Gülüşün günümün en güzel anı olmaya hep devam ediyor."</p>
         </div>
-        <div class="song-visual">
-          <p class="song-caption">
-            Bazen tek bir şarkı bile insanın içindeki özlemi, sevgiyi ve bütün güzel hisleri
-            aynı anda hatırlatabiliyor.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── COUNTER ── -->
-    <section class="counter-section" id="counter">
-      <div class="section-label">⏳ Birlikte Geçen Zaman</div>
-      <h2 class="section-title">Her saniye, seninle<br /><em>daha da anlamlı.</em></h2>
-
-      <div class="counter-hero-card">
-        <div class="chc-left">
-          <p class="chc-eyebrow">Hikayemiz başladı</p>
-          <h3 class="chc-date">21 Mart 2026</h3>
-        </div>
-        <p class="chc-text" id="fullDuration">Yükleniyor…</p>
-      </div>
-
-      <div class="counter-grid">
-        <div class="cg-item" data-id="years">
-          <span id="yearsValue">0</span>
-          <p>Yıl</p>
-        </div>
-        <div class="cg-item" data-id="months">
-          <span id="monthsValue">0</span>
-          <p>Ay</p>
-        </div>
-        <div class="cg-item" data-id="days">
-          <span id="daysValue">0</span>
-          <p>Gün</p>
-        </div>
-        <div class="cg-item accent" data-id="hours">
-          <span id="hoursValue">0</span>
-          <p>Saat</p>
-        </div>
-        <div class="cg-item accent" data-id="minutes">
-          <span id="minutesValue">0</span>
-          <p>Dakika</p>
-        </div>
-        <div class="cg-item accent" data-id="seconds">
-          <span id="secondsValue">0</span>
-          <p>Saniye</p>
-        </div>
-      </div>
-
-      <div class="totals-row">
-        <div class="tr-card">
-          <p>Toplam Gün</p>
-          <strong id="totalDays">0</strong>
-        </div>
-        <div class="tr-card">
-          <p>Toplam Saat</p>
-          <strong id="totalHours">0</strong>
-        </div>
-        <div class="tr-card">
-          <p>Toplam Dakika</p>
-          <strong id="totalMinutes">0</strong>
-        </div>
-        <div class="tr-card">
-          <p>Toplam Saniye</p>
-          <strong id="totalSeconds">0</strong>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── TIMELINE ── -->
-    <section class="timeline-section">
-      <div class="section-label">🕰️ İlklerimiz</div>
-      <h2 class="section-title">Bazı ilkler vardır ki<br /><em>insanın kalbinde hep kalır.</em></h2>
-      <div class="timeline-list" id="timelineList"></div>
-    </section>
-
-    <!-- ── DAILY QUOTE ── -->
-    <section class="daily-section">
-      <div class="daily-card" id="dailyCard">
-        <div class="daily-ornament">✦</div>
-        <p class="daily-label">Bugün Sana Söylemek İstediğim</p>
-        <blockquote class="daily-quote" id="dailyQuote"></blockquote>
-        <div class="daily-ornament">✦</div>
-        <button class="daily-btn" id="dailyBtn">Yeni söz ↻</button>
-      </div>
-    </section>
-
-    <!-- ── MESSAGES ── -->
-    <section class="messages-section" id="messages">
-      <div class="section-label">💌 Sana Söylemek İstediklerim</div>
-      <h2 class="section-title">Sana baktığımda içimden geçenleri<br /><em>biraz olsun buraya bıraktım.</em></h2>
-      <div class="messages-grid" id="messagesGrid"></div>
-      <div class="phrase-panel reveal">
-        <p class="phrase-panel-label">Sana bakınca içimden geçen küçücük şeyler</p>
-        <div class="phrase-cloud" id="phraseCloud"></div>
-      </div>
-    </section>
-
-    <!-- ── REASONS ── -->
-    <section class="reasons-section">
-      <div class="section-label">💖 Neden Seni Seviyorum</div>
-      <h2 class="section-title">Tek bir sebep yok sevgilim;<br /><em>sende sevdiğim çok şey var.</em></h2>
-      <div class="reasons-grid" id="reasonsGrid"></div>
-    </section>
-
-    <!-- ── LETTER ── -->
-    <section class="letter-section">
-      <div class="letter-card reveal">
-        <div class="section-label">💌 Sana Mektubum</div>
-        <h2 class="section-title">İçimden geldiği gibi,<br /><em>sadece sana yazdım.</em></h2>
-        <button class="letter-toggle" id="letterToggle" type="button" aria-expanded="false">
-          Mektubu aç
+        <button class="whisper-refresh-btn" id="whisperRefreshBtn" title="Başka Bir Sevgi Fısılda">
+          <span>Yeni Bir Fısıltı</span>
+          <span class="btn-refresh-icon">↻</span>
         </button>
-        <div class="letter-body" id="letterBody"></div>
       </div>
     </section>
 
-    <!-- ── PROMISE ── -->
-    <section class="promise-section">
-      <div class="promise-inner">
-        <div class="promise-text">
-          <div class="section-label">🌸 Sana Dair</div>
-          <h2 class="section-title" style="color:#fff">Sende en çok sevdiğim şey<br /><em>sen olman sevgilim.</em></h2>
-          <p class="promise-desc">
-            Seninle sadece mutlu anları değil, sıradan kahve sabahlarını da, trafikteki bekleyişleri de,
-            plan dışı geçen o gün sonlarını da seviyorum. Çünkü sen olunca, her şey güzel bir şeye dönüşüyor.
-          </p>
-          <div class="promise-list" id="promiseList"></div>
+    <!-- ══ COUNTER SECTION (Zamanın Kalp Atışı) ══ -->
+    <section class="counter-section" id="counter">
+      <div class="section-header text-center">
+        <span class="section-eyebrow">ZAMANIN KALP ATIŞI</span>
+        <h2 class="section-title">Seninle Geçen Her Saniye<br /><em>Bir Ömre Bedel.</em></h2>
+        <p class="section-desc">21 Mart 2026'da kalbimize attığımız o ilk imzanın ardından geçen her saniye, sana olan sevgimi biraz daha büyütüyor.</p>
+      </div>
+
+      <div class="counter-display-card">
+        <div class="counter-heartbeat-ring">
+          <span class="pulse-heart">♥</span>
         </div>
-        <div class="promise-visual">
-          <div class="pv-frame">
-            <img id="promiseImg" class="image-switch" src="" alt="Birlikte" />
-            <div class="pv-caption">Seninle her an 🌸</div>
+        <div class="counter-date-label">
+          <span>Başlangıç Günümüz:</span>
+          <strong>21 Mart 2026</strong>
+        </div>
+        <div class="counter-full-string" id="fullDurationText">Hesaplanıyor…</div>
+
+        <!-- Ana Sayaç Kutucukları -->
+        <div class="counter-modern-grid">
+          <div class="counter-box" data-unit="years">
+            <span class="counter-val" id="cntYears">0</span>
+            <span class="counter-tag">Yıl</span>
+          </div>
+          <div class="counter-box" data-unit="months">
+            <span class="counter-val" id="cntMonths">0</span>
+            <span class="counter-tag">Ay</span>
+          </div>
+          <div class="counter-box" data-unit="days">
+            <span class="counter-val" id="cntDays">0</span>
+            <span class="counter-tag">Gün</span>
+          </div>
+          <div class="counter-box highlight" data-unit="hours">
+            <span class="counter-val" id="cntHours">0</span>
+            <span class="counter-tag">Saat</span>
+          </div>
+          <div class="counter-box highlight" data-unit="minutes">
+            <span class="counter-val" id="cntMinutes">0</span>
+            <span class="counter-tag">Dakika</span>
+          </div>
+          <div class="counter-box highlight-pulse" data-unit="seconds">
+            <span class="counter-val" id="cntSeconds">0</span>
+            <span class="counter-tag">Saniye</span>
+          </div>
+        </div>
+
+        <!-- Toplam Değerler Şeridi -->
+        <div class="counter-totals-grid">
+          <div class="total-pill">
+            <span class="total-title">Toplam Gün</span>
+            <strong class="total-num" id="totalDays">0</strong>
+          </div>
+          <div class="total-pill">
+            <span class="total-title">Toplam Saat</span>
+            <strong class="total-num" id="totalHours">0</strong>
+          </div>
+          <div class="total-pill">
+            <span class="total-title">Toplam Dakika</span>
+            <strong class="total-num" id="totalMinutes">0</strong>
+          </div>
+          <div class="total-pill">
+            <span class="total-title">Toplam Saniye</span>
+            <strong class="total-num" id="totalSeconds">0</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── COMFORT ── -->
-    <section class="comfort-section">
-      <div class="section-label">🤍 Bana İyi Gelen Şey Sensin</div>
-      <h2 class="section-title">Bazen bunu uzun uzun anlatamıyorum;<br /><em>ama sen bana gerçekten çok iyi geliyorsun.</em></h2>
-      <div class="comfort-grid" id="comfortGrid"></div>
+    <!-- ══ THE PROPOSAL (26.06.2026 · Bir Ömre 'Evet' Dediğin O Gün) ══ -->
+    <section class="proposal-showcase-section" id="proposalSection">
+      <div class="proposal-aurora-glow"></div>
+      
+      <div class="proposal-card-lux">
+        <div class="proposal-badge-strip">
+          <span class="p-ring-icon">💍</span>
+          <span class="p-badge-date">26 HAZİRAN 2026 · UNUTULMAZ DÖNÜM NOKTAMIZ</span>
+        </div>
+
+        <h2 class="proposal-headline">
+          Gözlerinin İçine Bakıp,<br />
+          <em>"Benimle Bir Ömür Yürür Müsün?"</em><br />
+          <span class="proposal-highlight">Dediğim ve "Evet!" Dediğin O An.</span>
+        </h2>
+
+        <p class="proposal-lead">
+          O gün ellerini tutup gözlerinin içine baktığımda sadece bir yüzük uzatmadım sevgilim; sana kalbimi, geçmişimi, bugünümü ve yaşayacağım bütün yarınlarımı sundum. Gözlerindeki o eşsiz ışıltıyla "Evet!" dediğin an, ben dünyanın en şanslı, en mutlu erkeği oldum.
+        </p>
+
+        <!-- GERÇEK 3D WEBGL MÜCEVHER KUTUSU VİTRİNİ -->
+        <div class="luxury-solitaire-showcase" id="solitaireShowcase">
+          <div class="threejs-box-wrapper" id="solitaireRingClickTarget" title="3D Kutuya Dokun ve Aç!">
+            <div class="threejs-box-canvas-container" id="threeBoxContainer"></div>
+            <div class="threejs-touch-hint">
+              <span class="hint-sparkle">✦</span>
+              <span>3D Kapağı Açmak İçin Dokun 💍</span>
+            </div>
+          </div>
+
+          <div class="solitaire-details">
+            <span class="solitaire-tag">💍 26 HAZİRAN 2026 · ÖMÜR BOYU "EVET!"</span>
+          </div>
+        </div>
+
+        <!-- Teklif Anı Lüks Değerler Şeridi (Nişanlıyız yazısı kaldırıldı) -->
+        <div class="proposal-stats-card">
+          <div class="p-stat-box">
+            <span class="p-stat-val">26.06.2026</span>
+            <span class="p-stat-desc">Kalbimizin En Güzel Dönüm Noktası</span>
+          </div>
+          <div class="p-stat-divider"></div>
+          <div class="p-stat-box">
+            <span class="p-stat-val">Tek Bir Cevap</span>
+            <span class="p-stat-desc">Ömür Boyu Sürecek "EVET!"</span>
+          </div>
+          <div class="p-stat-divider"></div>
+          <div class="p-stat-box">
+            <span class="p-stat-val">Sonsuza Dek</span>
+            <span class="p-stat-desc">Aynı Yolda, Daima El Ele</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ── GALLERY ── -->
+    <!-- ══ SENİNLE NEDEN BU KADAR MUTLUYUM? (HAPPINESS & LOVE) ══ -->
+    <section class="happiness-section" id="happinessSection">
+      <div class="section-header text-center">
+        <span class="section-eyebrow">KALBİMİN EN DERİNİNDEN</span>
+        <h2 class="section-title">Senin Yanında Neden Bu Kadar Mutluyum?<br /><em>Çünkü Sen Benim En Güzel İyikimsin.</em></h2>
+        <p class="section-desc">Bazen durup sana bakıyorum ve içimden binlerce kez şükrediyorum. Seninle her günüm bir bayram sabahı gibi sevgilim.</p>
+      </div>
+
+      <div class="happiness-grid">
+        <div class="happiness-card">
+          <div class="h-card-icon">🌸</div>
+          <h3 class="h-card-title">Dünyanın En Güvenli Limanı</h3>
+          <p class="h-card-text">
+            Hayat ne kadar hızlı veya yorucu akarsa aksın, senin yanına geldiğim an bütün telaşlar bitiyor. Kalbin benim sığınağım, sarılışın ise en huzurlu evim oldu.
+          </p>
+        </div>
+
+        <div class="happiness-card featured">
+          <div class="h-card-icon">✨</div>
+          <h3 class="h-card-title">Yüzümdeki Gülümsemenin Sebebi</h3>
+          <p class="h-card-text">
+            Aklıma durup dururken gelişin bile yüzümde istemsizce bir tebessüm oluşturuyor. Bana kendimi dünyanın en değerli, en sevilen erkeği hissettiriyorsun.
+          </p>
+        </div>
+
+        <div class="happiness-card">
+          <div class="h-card-icon">☕</div>
+          <h3 class="h-card-title">Birlikte Gülmenin Tadı</h3>
+          <p class="h-card-text">
+            Seninle saçma şeylere dakikalarca gülmeyi, göz göze gelip aynı şeyi düşünmeyi, kahvemizi içerken saatlerin nasıl geçtiğini anlamamayı her şeyden çok seviyorum.
+          </p>
+        </div>
+
+        <div class="happiness-card">
+          <div class="h-card-icon">💍</div>
+          <h3 class="h-card-title">Ortak Bir Geleceğin Heyecanı</h3>
+          <p class="h-card-text">
+            26 Haziran'da birbirimize verdiğimiz o söz, yarınlara duyduğum bütün inancı pekiştirdi. Seninle yaşlanacak olmak içimi tarifsiz bir mutlulukla dolduruyor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WAX SEAL INTERACTIVE LETTER (Lüks Mühürlü Aşk Parşömeni) ══ -->
+    <section class="letter-showcase-section" id="letterSection">
+      <div class="section-header text-center">
+        <span class="section-eyebrow">KALBİMDEN DÖKÜLENLER</span>
+        <h2 class="section-title">Sana Özel Bir Mektup<br /><em>Sadece Kalbine Yazıldı.</em></h2>
+        <p class="section-desc">Mührün üzerine dokun; altın mühür kırılsın, parşömen açılıp sana olan sevgim kelimelere dökülsün.</p>
+      </div>
+
+      <div class="luxury-letter-wrapper">
+        <div class="luxury-folio-card" id="envelopeBox">
+          <!-- Kapağın Üzerindeki Lüks Mühür ve Altın Şerit -->
+          <div class="folio-cover-strip">
+            <div class="folio-silk-ribbon"></div>
+            
+            <div class="wax-seal-luxury" id="waxSealBtn" role="button" tabindex="0" title="Mührü Kır ve Mektubu Oku">
+              <div class="seal-gem-ring"></div>
+              <div class="seal-inner-monogram">
+                <span class="seal-initials">B & S</span>
+                <span class="seal-heart">♥</span>
+              </div>
+              <div class="seal-sparkle-dot">✦</div>
+              <span class="seal-instruction-pill">Mührü Açmak İçin Dokun 💌</span>
+            </div>
+          </div>
+
+          <!-- Lüks İtalyan Parşömeni (Letter Paper) -->
+          <article class="luxury-parchment-sheet" id="letterPaper">
+            <!-- Kenar Altın Yaldız Çerçevesi -->
+            <div class="parchment-gold-border"></div>
+
+            <div class="parchment-top-bar">
+              <div class="parchment-monogram-badge">
+                <span class="mono-text">BILGE & SÜLEYMAN</span>
+                <span class="mono-sub">21 MART 2026'DAN SONSUZLUĞA</span>
+              </div>
+              <div class="parchment-postmark">
+                <span class="postmark-circle">AŞKLA MÜHÜRLENDİ ❦</span>
+              </div>
+            </div>
+
+            <div class="parchment-body-layout">
+              <div class="parchment-main-text">
+                <h3 class="letter-salutation">Güzel Sevgilim Bilge'ye,</h3>
+                <div class="parchment-paragraphs" id="letterContent">
+                  <!-- JS ile paragraflar doldurulur -->
+                </div>
+                
+                <div class="parchment-signoff">
+                  <p class="signoff-sub">Daima senin aşkınla çarpan kalbimle,</p>
+                  <span class="signoff-signature">Süleyman</span>
+                  <div class="signoff-wax-stamp">
+                    <span class="stamp-icon">💍</span>
+                    <span>26.06.2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mektuba İliştirilmiş Anı Fotoğrafı (Mini Polaroid Hatıra) -->
+              <aside class="parchment-photo-clip">
+                <div class="clip-gold-pin"></div>
+                <div class="clip-polaroid-frame">
+                  <img src="images/IMG_3395.jpeg" alt="Bilge & Süleyman Anısı" class="clip-polaroid-img" />
+                  <span class="clip-polaroid-caption">"İyi ki Sen Sevgilim..."</span>
+                </div>
+              </aside>
+            </div>
+
+            <div class="parchment-action-bar">
+              <button class="btn-parchment-action" id="closeLetterBtn" type="button">
+                <span>Mektubu Katla</span>
+                <span class="btn-icon">✕</span>
+              </button>
+              <button class="btn-parchment-heart" id="letterHeartBtn" type="button">
+                <span>Kalp Bırak</span>
+                <span class="btn-icon">💖</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 3D POLAROID & MEMORIES (3D Çevrilebilir Fotoğraflar & Anı Duvarı) ══ -->
     <section class="gallery-section" id="gallery">
-      <div class="section-label">📸 Anılarımız</div>
-      <h2 class="section-title">Her fotoğraf, sana<br /><em>tekrar aşık olmamın sebebi.</em></h2>
-      <div class="polaroid-row" id="polaroidRow"></div>
-      <div class="gallery-masonry" id="galleryMasonry"></div>
-    </section>
+      <div class="section-header text-center">
+        <span class="section-eyebrow">FOTOĞRAFLARIN ARKASINDAKİ HİKAYE</span>
+        <h2 class="section-title">Anılarımız & Polaroidler<br /><em>Tıkla, Arkasındaki Gizli Notu Oku.</em></h2>
+        <p class="section-desc">Her fotoğrafın arkasında sana özel bir hatıra ve sevgi notu saklı. Fotoğrafa çift tıkla, kalbini bırak!</p>
+      </div>
 
-    <!-- ── MEMORY WALL ── -->
-    <section class="memory-wall-section">
-      <div class="section-label">🧷 Anı Duvarı</div>
-      <h2 class="section-title">Bazı kareler var ki<br /><em>bakınca içim tekrar aynı şekilde oluyor.</em></h2>
-      <div class="memory-wall" id="memoryWall"></div>
-    </section>
+      <!-- 3D Polaroid Showcase -->
+      <div class="polaroid-flip-deck" id="polaroidDeck">
+        <!-- JS ile 3D Flip Polaroid kartları basılır -->
+      </div>
 
-    <!-- ── VIDEOS ── -->
-    <section class="video-section" id="videos">
-      <div class="section-label">🎞️ Beraber Olduğumuz Anlar</div>
-      <h2 class="section-title">Bazı anlar var ki seni izledikçe<br /><em>kalbim tekrar yumuşuyor.</em></h2>
-      <div class="video-shell">
-        <article class="video-feature-card reveal">
-          <video
-            id="featuredVideo"
-            class="featured-video"
-            playsinline
-            muted
-            loop
-            controls
-            preload="metadata"
-          ></video>
-        </article>
-        <div class="video-grid" id="videoGrid"></div>
+      <!-- Anı Duvarı / Masonry Grid -->
+      <div class="memory-wall-wrap">
+        <div class="wall-headline">
+          <h3>Birlikte Biriktirdiğimiz Bütün Kareler</h3>
+          <p>Her bir anımız, geleceğe atılmış en güzel adım.</p>
+        </div>
+        <div class="luxury-masonry-gallery" id="masonryGallery">
+          <!-- JS ile fotoğraflar dinamik basılır -->
+        </div>
       </div>
     </section>
 
-    <!-- ── CLOSING ── -->
-    <section class="closing-section">
-      <div class="closing-inner">
-        <div class="closing-deco">🌸</div>
-        <p class="closing-eyebrow">Kalbimden Sana</p>
-        <h2 class="closing-title">Seni çok seviyorum,<br /><em>Bilge.</em></h2>
+    <!-- ══ LOVE CINEMA (Sinematik Video Tiyatrosu) ══ -->
+    <section class="cinema-section" id="cinema">
+      <div class="section-header text-center">
+        <span class="section-eyebrow">HAREKETLİ ANILARIMIZ</span>
+        <h2 class="section-title">Aşk Sinemamız<br /><em>Seni İzlerken Kalbim Yumuşuyor.</em></h2>
+        <p class="section-desc">Gülüşün, sesin, bakışların... Zaman dursa da tekrar tekrar izlemek istediğim en güzel filmlerim.</p>
+      </div>
+
+      <div class="cinema-stage">
+        <!-- Öne Çıkan Ana Sinema Ekranı -->
+        <div class="featured-theater">
+          <div class="theater-screen-frame">
+            <video id="mainFeaturedVideo" class="main-video-player" playsinline loop controls muted preload="metadata"></video>
+            <div class="theater-ambient-light" id="theaterAmbient"></div>
+          </div>
+          <div class="theater-info-bar">
+            <span class="now-playing-tag">ŞU AN İZLENEN AN</span>
+            <h4 class="now-playing-title" id="featuredVideoTitle">Bizim En Tatlı Anımız</h4>
+          </div>
+        </div>
+
+        <!-- Video Seçim Şeridi (Filmstrip) -->
+        <div class="video-filmstrip" id="videoFilmstrip">
+          <!-- JS ile video thumbnail kartları basılır -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WHY I LOVE YOU (Neden Seni Seviyorum - Bento Cam Grid) ══ -->
+    <section class="reasons-section" id="reasons">
+      <div class="section-header text-center">
+        <span class="section-eyebrow">NEDEN SEN?</span>
+        <h2 class="section-title">Sende Sevdiğim Sayısız Şey Var<br /><em>Her Biri Beni Büyülüyor.</em></h2>
+        <p class="section-desc">Gözlerindeki ışıktan kalbinin zarafetine kadar... Seni sevmek için her gün yüzlerce yeni neden buluyorum sevgilim.</p>
+      </div>
+
+      <div class="reasons-bento-grid" id="reasonsGlassGrid">
+        <!-- JS ile modern asimetrik Bento kartları basılacak -->
+      </div>
+
+      <!-- Romantik Cümleler Bulutu -->
+      <div class="sentiment-cloud-lux">
+        <span class="cloud-card-tag">Aklıma Geldiğinde İçimden Geçenler</span>
+        <div class="sentiment-chips-wrap" id="sentimentChips">
+          <!-- JS ile dinamik etiketler -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TIMELINE (Bizim İlklerimiz - Altın Yolculuk) ══ -->
+    <section class="timeline-section" id="timeline">
+      <div class="section-header text-center">
+        <span class="section-eyebrow">UNUTULMAZ ANLAR</span>
+        <h2 class="section-title">Bizim İlklerimiz<br /><em>Kalbimde Altın Harflerle Yazılı.</em></h2>
+        <p class="section-desc">Birlikte attığımız her adım, geleceğe uzanan aşkımızın en sağlam köprüsü oldu.</p>
+      </div>
+
+      <div class="golden-timeline-lux" id="goldenTimeline">
+        <!-- JS ile zaman çizgisi basılacak -->
+      </div>
+    </section>
+
+    <!-- ══ COMFORT & PROMISES (Huzur Mabedimiz) ══ -->
+    <section class="comfort-section" id="comfort">
+      <div class="comfort-card-wrap">
+        <div class="comfort-ambient-glow"></div>
+        <div class="comfort-badge">HUZURUM SENSİN</div>
+        <h2 class="comfort-title">Seninle olmak, fırtınada en güvenli limana sığınmak gibi...</h2>
+        <p class="comfort-lead">
+          Dünyanın gürültüsü içinde senin sesini duymak, elini tuttuğumda her şeyin yoluna gireceğini bilmek... Hayatımın en büyük hediyesisin sevgilim.
+        </p>
+
+        <div class="promises-row-lux" id="promisesRow">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FOREVER CLOSING (Sonsuzluk ve İmza) ══ -->
+    <footer class="forever-closing">
+      <div class="closing-backdrop-glow"></div>
+      <div class="closing-card">
+        <div class="closing-monogram-seal">
+          <span class="monogram-symbol">B & S</span>
+          <span class="monogram-glow-ring"></span>
+        </div>
+        <span class="closing-eyebrow">BUGÜN, YARIN VE HER ZAMAN</span>
+        <h2 class="closing-heading">Seni Çok Seviyorum,<br /><em>Güzel Sevgilim Bilge.</em></h2>
         <p class="closing-text">
-          Seninle kurduğum her hayal, gerçekliğin en güzel hali gibi geliyor. Elini tuttuğum her an
-          içimde bir şeyler tamamlanmış gibi hissediyorum. Bu hikaye daha çok uzasın; daha çok gülelim,
-          daha çok sarılalım, daha çok biz olalım. Seni çok seviyorum.
+          Ne kadar zaman geçerse geçsin; seninle güleceğimiz daha çok gün, birlikte keşfedeceğimiz çok yer ve kalpten paylaşacağımız sonsuz anlar var. İyi ki hayatımdasın, iyi ki bir ömür benim sevgilimsin.
         </p>
-        <p class="closing-sig">— Seninle olmak en güzel şey 💕</p>
-
-        <div class="ribbon-quotes" id="ribbonQuotes"></div>
+        <div class="closing-signatures">
+          <span class="sig-name">Bilge</span>
+          <span class="sig-heart">♥</span>
+          <span class="sig-name">Süleyman</span>
+        </div>
+        <p class="closing-rights">21 Mart 2026 · Aşkımızın Sonsuzluk Sayfası</p>
       </div>
-    </section>
-
-    <!-- ── FOREVER ── -->
-    <section class="forever-section">
-      <div class="forever-card reveal">
-        <p class="forever-eyebrow">Sonsuza Kadar</p>
-        <h2>Bugün de, yarın da,<br />kalbim hep sana dönecek sevgilim.</h2>
-        <p>
-          Ne kadar zaman geçerse geçsin, sana olan sevgimin içimde aynı sıcaklıkla kalmasını istiyorum.
-          Bu sayfa bitse bile hissettiğim şey bitmiyor. Ben seni çok seviyorum ve seni sevmeye devam edeceğim.
-        </p>
-      </div>
-    </section>
+    </footer>
 
   </main>
 
+  <!-- LIGHTBOX MODAL (Sinematik Tam Ekran Fotoğraf & Video Görüntüleyici) -->
+  <dialog class="luxury-lightbox" id="luxuryLightbox" aria-label="Anı Detayı">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-modal-content">
+      <button class="lightbox-close-btn" id="lightboxCloseBtn" title="Kapat">✕</button>
+      <div class="lightbox-media-container" id="lightboxMediaContainer">
+        <!-- Görsel veya Video JS ile yerleştirilir -->
+      </div>
+      <div class="lightbox-caption-bar" id="lightboxCaptionBar">
+        <span class="lb-counter" id="lightboxCounter">1 / 34</span>
+        <p class="lb-caption" id="lightboxCaption">Özel bir anı</p>
+        <button class="lb-heart-btn" id="lightboxHeartBtn" title="Kalp Gönder">♥</button>
+      </div>
+      <button class="lb-nav-btn prev" id="lightboxPrev" aria-label="Önceki Anı">‹</button>
+      <button class="lb-nav-btn next" id="lightboxNext" aria-label="Sonraki Anı">›</button>
+    </div>
+  </dialog>
+
+  <!-- FULLSCREEN CINEMATIC PROPOSAL MODAL (26 Haziran 2026 Tam Ekran Deneyimi) -->
+  <dialog class="proposal-cinematic-modal" id="proposalCinematicModal" aria-label="Evlilik Teklifi Anı">
+    <div class="proposal-modal-backdrop" id="proposalModalBackdrop"></div>
+    <div class="proposal-modal-scroll">
+      <div class="proposal-modal-card">
+        <button class="proposal-modal-close-btn" id="closeProposalModalBtn" title="Kapat">✕</button>
+
+        <div class="modal-ring-showcase-center">
+          <div class="modal-ring-glow-ring"></div>
+          <img src="images/solitaire_ring.jpg" alt="Tektaş Yüzük" class="modal-ring-img" />
+          <div class="modal-ring-sparkle">✦</div>
+        </div>
+
+        <div class="proposal-modal-badge">
+          <span>💍</span>
+          <span>26 HAZİRAN 2026 · BİR ÖMRÜN BAŞLANGICI</span>
+        </div>
+
+        <h2 class="modal-proposal-heading">
+          "Benimle Bir Ömür Boyu<br />
+          <em>Aynı Yastıkta, Aynı Yolda Yürür Müsün?"</em>
+        </h2>
+
+        <div class="modal-answer-strip">
+          <span class="answer-label">Ve dudaklarından dökülen o en güzel kelime:</span>
+          <h3 class="answer-shout">"SONSUZA DEK EVET!" 💍💖</h3>
+        </div>
+
+        <div class="modal-couple-memory">
+          <div class="couple-memory-frame">
+            <img src="images/IMG_3395.jpeg" alt="26 Haziran Evlilik Teklifi - Bilge & Süleyman" class="couple-memory-img" />
+            <div class="memory-shine"></div>
+          </div>
+          <p class="couple-memory-caption">
+            "26 Haziran 2026 · O gün ellerini sımsıkı tutup gözlerinin içine bakarak o soruyu sorduğumda hissettiğim heyecanı ve gözlerindeki o tarifsiz mutluluğu ömrüm boyunca unutmayacağım sevgilim. Dünyanın en şanslı erkeği yaptın beni."
+          </p>
+        </div>
+
+        <div class="modal-action-buttons">
+          <button class="btn-heart-shower" id="triggerHeartShowerBtn" type="button">
+            <span>Kalp Yağdır</span>
+            <span class="heart-pulse-icon">💖</span>
+          </button>
+          <button class="btn-modal-dismiss" id="dismissProposalModalBtn" type="button">
+            Anıya Dön ✕
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- JS SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="media-manifest.js"></script>
   <script src="script.js"></script>
 </body>

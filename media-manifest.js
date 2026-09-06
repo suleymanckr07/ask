@@ -1,16 +1,30 @@
 window.MEDIA_MANIFEST = {
-  "generatedAt": "2026-05-16T22:00:20.820Z",
+  "generatedAt": "2026-09-06T00:30:19.755Z",
   "images": [
+    "images/026AE820-A196-4260-8E24-910EBA0C1546.png",
     "images/14B9C03C-0E35-4B92-97BA-5F5F65AF3C15_4_5005_c.jpeg",
     "images/33c9807a-1873-4198-beaf-86bbc9e30661.jpg",
     "images/3E97693F-7CBB-4581-9EDA-9B4269B8C159_4_5005_c.jpeg",
     "images/41981F6F-40EF-4A98-998B-ABC03640B3A5_4_5005_c.jpeg",
+    "images/4BDA9C08-85F7-411D-85CE-994A6C9509FD_1_201_a.heic",
+    "images/5700bc05-9fbe-491c-8492-660f50c6a51b.jpg",
     "images/608F20EB-C3F6-4EAB-B774-9ECB51DA8E70_4_5005_c.jpeg",
     "images/7A41B715-F7CD-4282-BBAA-5910A211B9DB_4_5005_c.jpeg",
+    "images/8f5f6e3e-e2b9-4524-b9b3-26d4881847d5.jpg",
     "images/AD1B853D-19DF-43EC-B5E2-2C0AE268CCCE_4_5005_c.jpeg",
     "images/AFB47F9C-FF79-4E26-9DCC-AC06B9230890_4_5005_c.jpeg",
     "images/B98D70A8-5FC0-4031-93CC-283EE5BD4A6A_4_5005_c.jpeg",
     "images/d93bebba-cf0f-4b8a-8fcd-c5ad492ce48d.jpg",
+    "images/IMG_0141.jpeg",
+    "images/IMG_0153.jpeg",
+    "images/IMG_0154.jpeg",
+    "images/IMG_0155.jpeg",
+    "images/IMG_0159.jpeg",
+    "images/IMG_0169.jpeg",
+    "images/IMG_0170.jpeg",
+    "images/IMG_0180.jpeg",
+    "images/IMG_0181.jpeg",
+    "images/IMG_0182.jpeg",
     "images/IMG_0798.jpeg",
     "images/IMG_0799.jpeg",
     "images/IMG_0847.jpeg",
@@ -34,6 +48,20 @@ window.MEDIA_MANIFEST = {
     "images/IMG_1785.jpeg",
     "images/IMG_1879.jpeg",
     "images/IMG_1891.jpeg",
+    "images/IMG_2653.jpeg",
+    "images/IMG_2658.jpeg",
+    "images/IMG_2680.jpeg",
+    "images/IMG_2867.jpeg",
+    "images/IMG_3233.jpeg",
+    "images/IMG_3372.jpeg",
+    "images/IMG_3395.jpeg",
+    "images/IMG_3845.jpeg",
+    "images/IMG_4284.JPG",
+    "images/IMG_4301.jpeg",
+    "images/IMG_4754.JPG",
+    "images/IMG_4911.jpeg",
+    "images/IMG_4991.jpeg",
+    "images/IMG_5356.jpeg",
     "images/IMG_9194.jpeg"
   ],
   "videos": [
@@ -45,6 +73,15 @@ window.MEDIA_MANIFEST = {
     "video/IMG_1261.MOV",
     "video/IMG_1295.MOV",
     "video/IMG_2048.MOV",
-    "video/IMG_2078.mp4"
-  ]
+    "video/IMG_2078.mp4",
+    "images/0905 (1).mov",
+    "images/0905 (1)(1).mov",
+    "images/4B560186-C748-4444-9C4A-2BD9A6B445E1.mov"
+  ],
+  "songs": [
+    "ask.mp3",
+    "sivesi.mp3",
+    "tesadufum.mp3"
+  ],
+  "specialProposalPhoto": "images/IMG_3395.jpeg"
 };

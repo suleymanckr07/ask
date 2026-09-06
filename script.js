@@ -1,9 +1,12 @@
-/* ═══════════════════════════════════════════
-   BILGE'YE DAİR — script.js
-   ═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   BİLGE & SÜLEYMAN — ULTIMATE ROMANTIC EXPERIENCE SCRIPT
+   Interactive Vinyl, Wax Seal Envelope, 3D Flip Polaroid, Love Cinema & Particles
+   ═══════════════════════════════════════════════════════════════════════════ */
 
 const RELATIONSHIP_START = "2026-03-21T00:00:00+03:00";
+const PROPOSAL_DATE = "2026-06-26T00:00:00+03:00";
 
+// Fallback Görseller
 const fallbackImages = [
   "images/14B9C03C-0E35-4B92-97BA-5F5F65AF3C15_4_5005_c.jpeg",
   "images/33c9807a-1873-4198-beaf-86bbc9e30661.jpg",
@@ -41,6 +44,7 @@ const fallbackImages = [
   "images/d93bebba-cf0f-4b8a-8fcd-c5ad492ce48d.jpg",
 ];
 
+// Fallback Videolar
 const fallbackVideos = [
   "video/5FCD01E1-9222-423F-BBD3-2D4ACCD9E427.mov",
   "video/AA8899AE-3F2E-4771-A679-760E168489E0.mov",
@@ -54,1049 +58,1034 @@ const fallbackVideos = [
 ];
 
 const mediaManifest = window.MEDIA_MANIFEST || {};
-const images =
-  Array.isArray(mediaManifest.images) && mediaManifest.images.length
-    ? mediaManifest.images
-    : fallbackImages;
-const videos =
-  Array.isArray(mediaManifest.videos) && mediaManifest.videos.length
-    ? mediaManifest.videos
-    : fallbackVideos;
+const images = Array.isArray(mediaManifest.images) && mediaManifest.images.length ? mediaManifest.images : fallbackImages;
+const videos = Array.isArray(mediaManifest.videos) && mediaManifest.videos.length ? mediaManifest.videos : fallbackVideos;
 
-const allQuotes = [
+// Romantik Fısıltılar
+const loveWhispers = [
   "Sen geldin ve içimde kocaman, sıcacık bir yer açıldı sevgilim.",
-  "21 Mart benim için sadece bir tarih değil, sana kavuştuğum gün oldu.",
-  "Senin yanında kalbim hiç yorulmuyor, hep huzur buluyor.",
-  "Her gün seni biraz daha çok sevdiğimi fark ediyorum güzelim.",
-  "Seninle yaşanan küçücük bir an bile benim için çok kıymetli oluyor.",
-  "Kalbimin en sevdiği hikaye hep seninle başlıyor sevgilim.",
-  "Seninle her şey daha yumuşak, daha tatlı, daha anlamlı geliyor.",
-  "Gülüşün günümün en güzel anı olmaya hep devam ediyor.",
-  "Bazen sana bakınca içimden sadece seni çok seviyorum demek geliyor.",
-  "İyi ki yollarımız kesişmiş, iyi ki sen benim sevgilim olmuşsun.",
-  "Seni sevmek bana çok doğal geliyor, sanki kalbim hep seni beklemiş gibi.",
-  "Seninle olduğum her an içim rahatlıyor, dünya biraz daha güzelleşiyor.",
-  "Aklıma düştüğünde bile yüzümde istemsiz bir gülümseme oluşuyor.",
-  "Seninle geçen zamanın nasıl aktığını anlamıyorum bile sevgilim.",
-  "Elini tuttuğumda içimde her şey tamamlanmış gibi oluyor.",
-  "Hayat seninle birlikte çok daha güzel bir yere dönüştü.",
-  "Adını duyduğum an bile içim ısınıyor güzel sevgilim.",
-  "Seninle gülmek bana dünyanın en güzel şeyi gibi geliyor.",
-  "Sen benim en sevdiğim insan, en huzurlu yerim, en tatlı alışkanlığımsın.",
-  "Gözlerinin içine bakınca bütün gürültü susuyor sanki.",
-  "Sen hayatıma geldiğinden beri kalbim daha yumuşak atıyor.",
-  "Sana olan sevgim her gün biraz daha büyüyor sevgilim.",
-  "İçimdeki en sakin, en güzel yer hep sana çıkıyor.",
-  "Seninle kurulacak bir hayatı düşünmek bile beni mutlu etmeye yetiyor.",
+  "21 Mart benim için sadece bir tarih değil; kalbimin yeniden doğduğu gün oldu.",
+  "Senin yanında kalbim hiç yorulmuyor, hep sonsuz bir huzur buluyor.",
+  "Her sabah uyandığımda seni bir önceki günden daha çok sevdiğimi anlıyorum.",
+  "Seninle yaşanan küçücük bir an bile benim için dünyalara bedel.",
+  "Gülüşün, karanlık bir günü saniyeler içinde aydınlatacak kadar büyülü.",
+  "Seninle her şey daha yumuşak, daha anlamlı ve daha lezzetli geliyor.",
+  "İyi ki yollarımız kesişmiş, iyi ki sen benim güzel sevgilim olmuşsun.",
+  "Elini tuttuğumda dünyadaki bütün karmaşa bir anda susuyor.",
+  "Sen benim en sevdiğim insan, en tatlı alışkanlığım, evimsin.",
+  "Gözlerinin içine bakınca kalbimde kelebekler değil, yıldızlar parlıyor.",
+  "Seninle kurulacak yarınları düşünmek bile yüzümde tebessüm açtırıyor."
 ];
 
-const messages = [
-  { icon: "🌸", title: "Hayatıma Çok Güzel Geldin", text: "Seninle birlikte günler sadece geçmiyor sevgilim, gerçekten güzelleşiyor. İçimdeki en yorgun yeri bile usulca sakinleştiriyorsun." },
-  { icon: "💕", title: "Yanımda Olman Yetiyor", text: "Bazen tek ihtiyacım olan şey senin sesin oluyor. Bir cümlen bile bütün günün ağırlığını alıp götürüyor." },
-  { icon: "🌹", title: "Seninle Biz Olmak Çok Güzel", text: "Seninle kurduğumuz şey benim için sıradan bir ilişki değil sevgilim. İçinde sevgi var, emek var, güven var, kalpten gelen bir bağ var." },
-  { icon: "✨", title: "Sana Sahip Olduğum İçin Çok Mutluyum", text: "Hayatımdasın ya, bazen durup sadece bunun için şükretmek istiyorum. Çünkü sen benim başıma gelen en güzel şeylerden birisin." },
-  { icon: "😊", title: "Gülüşüne Ayrı Aşığım", text: "Gülüşünü gördüğüm an içim hafifliyor. Dünyada ne olursa olsun o an her şey biraz daha iyi geliyor." },
-  { icon: "🌙", title: "Tek Dileğim", text: "Dilerim hep böyle kalalım sevgilim. Daha çok sarılalım, daha çok gülelim, daha çok anı biriktirelim ve sevgimizi hep koruyalım." },
-  { icon: "🎀", title: "İyi Ki Karşıma Çıkmışsın", text: "Bazen seni düşününce içimden sadece şu geçiyor: İyi ki seni tanımışım, iyi ki kalbim seni seçmiş." },
-  { icon: "🕊️", title: "İçime En İyi Gelen Sensin", text: "Kalbim sıkıştığında, kafam dolduğunda, gün kötü geçtiğinde bile seni düşünmek bana iyi geliyor." },
-  { icon: "💞", title: "Aklıma Düşünce", text: "Ne zaman aklıma gelsen içimde yumuşacık bir his oluyor. Sanki kalbim seni görünce hemen tanıyor gibi." },
-  { icon: "☀️", title: "Günümün En Güzel Kısmı", text: "Bazen günün en güzel anı senden gelen minicik bir mesaj oluyor. Çünkü senin varlığın bile yetiyor bana." },
-  { icon: "🌷", title: "Senin Yanında Kendim Gibiyim", text: "Yanında rahat olabilmek, anlaşılmak ve gerçekten sevilmek... Benim için aşkın en güzel hali bu sevgilim." },
-  { icon: "💫", title: "Seninle Gelecek Güzel", text: "Seninle kurduğum yarınlarda telaş değil huzur görüyorum. Zor günlerde bile el ele kalabileceğimizi hissediyorum." },
+// 3D Polaroid Notları (Özel anılar)
+const polaroidMemories = [
+  { title: "İlk Bakış", note: "Sana ilk baktığım an kalbimin ritminin değiştiğini biliyordum sevgilim.", date: "21 Mart 2026" },
+  { title: "Gülüşünün İzi", note: "Bu fotoğrafta öyle içten gülüyordun ki, o an ömrüm uzadı sanki.", date: "En Güzel Günümüz" },
+  { title: "Sıcak Bir Sarılma", note: "Dünyanın en güvenli yeri neresi deseler, senin kolların derim.", date: "Birlikteyken" },
+  { title: "Sonsuz Huzur", note: "Sen yanımdayken hiçbir telaşım kalmıyor, sadece biz varız.", date: "Bizim Masalımız" },
+  { title: "Kahve & Sohbet", note: "Saatlerce konuşsak bile doyamadığım tek insansın.", date: "O Güzel Akşam" },
+  { title: "Göz Göze", note: "Sözcüklerin yetmediği yerde gözlerin bana her şeyi anlatıyor.", date: "Unutulmaz An" },
+  { title: "O Masum Tebessüm", note: "Sen gülümsediğinde içimdeki bütün çiçekler aynı anda açıyor.", date: "Bizim Günümüz" },
+  { title: "Sonsuzluğa Adım", note: "Yolumuz bir, kalbimiz bir sevgilim; seninle her an cennet.", date: "Daima Beraber" }
 ];
 
-const promiseNotes = [
-  { icon: "💗", title: "Seni Sevmek Çok Güzel", text: "Seni sevmek bana yük değil huzur veriyor sevgilim. Kalbim seni severken kendini doğru yerde hissediyor." },
-  { icon: "🤝", title: "Yanında Olmak İstiyorum", text: "Dünyanın neresinde olursam olayım, içimdeki en sakin his hep senin yanına ait gibi geliyor." },
-  { icon: "📖", title: "Bizim Hikayemiz Bambaşka", text: "Bizim aramızdaki şeyi özel yapan şey sadece aşk değil; birbirimize iyi gelişimiz, samimiyetimiz ve kalpten bağlı oluşumuz." },
-  { icon: "🌺", title: "Sen Bana Ev Gibisin", text: "Bazı insanlar insana sadece iyi gelmez, aynı zamanda ait hissettirir. Sen bana tam olarak öyle hissettiriyorsun." },
-  { icon: "🥹", title: "Sana Dair Hissettiğim Şey", text: "Bazen sana olan sevgimi anlatmak istiyorum ama kelimeler yetmiyor. Çünkü hissettiğim şey çok daha derin." },
-  { icon: "🫶", title: "Sen Mutluysan Ben de Mutluyum", text: "Gülüşünün yerinde olması, keyfinin iyi olması, huzurlu olman... Bunların hepsi beni içten içe mutlu ediyor sevgilim." },
-];
-
-const captions = [
-  "Bir anı, bin gülümseme.",
-  "Bakıp bakıp içimin ısındığı kare.",
-  "Bize en çok sen ve ben birlikteyken yakışıyor.",
-  "Zamana bırakılmayacak kadar güzel.",
-  "Özleyince açıp baktığım fotoğraflardan biri.",
-  "Yüzümdeki gülümsemenin en tatlı sebebi sensin.",
-  "Sana bakınca dünya gerçekten daha güzel geliyor.",
-  "Seninle olan her kare ayrı güzel sevgilim.",
-];
-
-const ribbonQuotes = [
-  "Seninle her mevsim biraz daha içime bahar oluyor.",
-  "Kalbim senin adını hep sevgiyle ve huzurla anıyor.",
-  "Birlikte olduğumuz her an, dünyayı daha güzel hissettiriyor.",
-  "Senin gülüşün, günün en sevdiğim anı olmaya devam ediyor.",
-  "Aşk bazen bir cümle değil, bir insanın varlığıdır. Benim için o sensin.",
-  "İyi ki kalbim seni tanımış, iyi ki biz olmuşuz.",
-  "Sen benim en sevdiğim insan, en güzel tesadüfüm ve en içten duam gibisin.",
-  "Hayatın en yumuşak, en sevilesi tarafı seninle daha çok hissediliyor.",
-];
-
-const phraseCloudItems = [
-  "İyi ki benim sevgilim olmuşsun",
-  "Gülüşünü gördüğüm an içim açılıyor",
-  "Senin yanında kendimi çok huzurlu hissediyorum",
-  "Kalbim zaten çoktan sana ait sevgilim",
-  "Aklım durup dururken bile sana gidiyor",
-  "Sen bana gerçekten çok iyi geliyorsun",
-  "Hayatımı fark etmeden güzelleştirdin",
-  "İçimdeki bütün sertliği yumuşatıyorsun",
-  "Seninle her şey daha anlamlı geliyor",
-  "En sevdiğim alışkanlık sen oldun",
-  "Sana bakınca hayran hayran kalıyorum",
-  "Benim için çok ama çok özelsin sevgilim",
-  "Seni düşündükçe yüzümde gülümseme oluşuyor",
-  "Gözlerine bakınca içim sıcacık oluyor",
-  "Yanımda olman bana fazlasıyla yetiyor",
-  "Senin sevgin bana güç veriyor sevgilim",
-  "Seninle olmak bana dünyanın en güzel şeyi gibi geliyor",
-  "Seninleyken dünya daha yumuşak, daha tatlı geliyor",
-  "Sesini duyunca bile içim rahatlıyor",
-  "Sarılınca bütün yorgunluğum geçiyor",
-  "Sen benim içimi en çok ısıtan insansın",
-  "Seninle konuşmak günümün en güzel anı oluyor",
-  "Gün içinde en çok seni merak ediyorum",
-  "Senin gülmen beni mutlu etmeye yetiyor",
-  "Varlığın bile kalbime iyi geliyor",
-  "Sana sevgilim demek bile çok güzel hissettiriyor",
-  "İçimdeki en güzel hislerin sebebi sensin",
-  "Senin yanında zaman daha güzel akıyor",
-  "Birlikteyken her şey olması gerektiği gibi geliyor",
-  "Seni sevmek kalbime çok yakışıyor",
-];
-
-const introLoveNotes = [
-  "Seninle başlayan her şey, içimde biraz daha çiçek açıyor.",
-  "Bu sayfaya her girişimde sana bir kez daha sarılmak istiyormuş gibi oluyorum.",
-  "Bazı insanlar sadece sevilmez sevgilim, insanın kalbine usulca yerleşir. Sen tam öylesin.",
-  "Bir fotoğrafına bakmak bile içimi yumuşatmaya yetiyor, çünkü içinde sen varsın.",
-  "Seni sevmek bana hayatın en tatlı huzuru gibi geliyor.",
-];
-
-const songNotes = [
-  "Bu şarkı açılınca seni düşünmeden duramıyorum sevgilim.",
-  "Her notasında sana biraz daha yakın hissediyorum kendimi.",
-  "Bu şarkı benim için senin adın gibi, içime dokunuyor.",
-  "Dinledikçe sana sarılmayı istediğim şarkılardan biri bu.",
-];
-
-const timelineEvents = [
-  {
-    date: "21 Mart 2026",
-    title: "Bizim başlangıcımız",
-    text: "Benim için sıradan bir gün değildi; çünkü o gün kalbim seni daha başka tanımaya başladı.",
-  },
-  {
-    date: "İlk buluşma",
-    title: "Seni daha çok sevdiğim gün",
-    text: "Yanında zamanın nasıl geçtiğini anlamadığım o günlerden biri. Eve dönerken bile içimde sen vardın.",
-  },
-  {
-    date: "İlk uzun sarılma",
-    title: "İçimin durulduğu an",
-    text: "Bazı sarılmalar vardır, insan kendini ait hissettirir. Senin sarılman bana hep öyle geliyor.",
-  },
-  {
-    date: "İlk birlikte fotoğraf",
-    title: "Dönüp dönüp baktığım kare",
-    text: "O fotoğraf sadece bir kare değil, birlikte olduğumuzun içimde bıraktığı tatlı bir his gibi.",
-  },
-];
-
+// Neden Seni Seviyorum Kartları
 const loveReasons = [
-  "Yanında kendim gibi olabildiğim için.",
-  "Gülüşün içimi hafiflettiği için.",
-  "Sesin bana iyi geldiği için.",
-  "Beni gerçekten anladığını hissettirdiğin için.",
-  "Baktığında içimin ısındığını hissettirdiğin için.",
-  "Benimle ilgilenişin çok içten olduğu için.",
-  "Küçük şeyleri bile güzel hale getirdiğin için.",
-  "Sevgini bana hissettirmeyi bildiğin için.",
-  "Birlikteyken kalbim hiç yorulmadığı için.",
-  "Seninle her şey daha gerçek ve daha yumuşak geldiği için.",
-  "Beni mutlu etmeye çalışırken bile ne kadar tatlı olduğun için.",
-  "Sadece varlığın bile bana huzur verdiği için.",
+  { icon: "✨", title: "Ruhunun Zarafeti", text: "Kalbinin temizliği, insanlara ve bana olan o şefkatli yaklaşımın beni her gün sana yeniden hayran bırakıyor." },
+  { icon: "🌸", title: "İçimi Rahatlatan Sesin", text: "Günün ne kadar yorucu geçerse geçsin, sesini duyduğum an bütün yorgunluğum bir anda yok oluyor." },
+  { icon: "☕", title: "En Küçük Anı Bile Şölene Çevirmen", text: "Sıradan bir kahveyi, yolda yürümeyi ya da sessizce oturmayı bile dünyanın en tatlı hatırasına dönüştürüyorsun." },
+  { icon: "🌙", title: "Bana Ev Hissi Vermen", text: "Senin yanındayken hiçbir maskeye gerek duymuyorum. Yanında en saf, en huzurlu kendim olabiliyorum." },
+  { icon: "🤝", title: "Güven ve Samimiyetin", text: "Birlikte bir ekip gibi olmamız, zorluklara gülümseyerek el ele göğüs germemiz bana inanılmaz bir güç veriyor." },
+  { icon: "🫶", title: "Dünyanın En Tatlı Gülüşü", text: "Gözlerinin kısılarak güldüğü o an var ya sevgilim... O kareyi kalbime kazıdım, ömrümce unutmam." }
 ];
 
+// İlklerimiz (Timeline)
+const milestones = [
+  { date: "21 Mart 2026", title: "Hikayemizin Başlangıcı", text: "İki kalbin birbiriyle mühürlendiği, 'biz' olduğumuz o büyüleyici gün." },
+  { date: "İlk Kahvemiz", title: "Zamanın Durduğu An", text: "Karşı karşıya oturup gözlerinin içine baktığımda zamanın nasıl aktığını unutmuştum." },
+  { date: "İlk Uzun Yolculuğumuz", title: "Yolların Güzelliği", text: "Müzikler eşliğinde, yanımda senin varlığınla kilometrelerin su gibi aktığı o unutulmaz seyahat." },
+  { date: "26 Haziran 2026", title: "Sonsuzluğa 'Evet!' Dediğimiz Gün 💍", text: "Gözlerinin içine bakıp 'Benimle evlenir misin?' dediğim ve aldığım o 'EVET!' ile dünyanın en mutlu erkeği olduğum an." },
+  { date: "İlk Ortak Hayalimiz", title: "Geleceğe Dair", text: "Birlikte kuracağımız yuvayı, gezeceğimiz şehirleri konuştuğumuz o yıldızlı gece." }
+];
+
+// Mektup İçeriği
 const letterParagraphs = [
-  "Sevgilim, bazen sana bakınca içimden geçen şeyleri tam olarak nasıl anlatacağımı bilemiyorum. Çünkü sana olan sevgim öyle iki üç cümleyle geçecek gibi değil. Sen hayatımda olduğundan beri kalbimin içinde hep tatlı bir sıcaklık var. Sanki seni sevince her şey biraz daha yerli yerine oturmuş gibi hissediyorum.",
-  "Senin yanında kendimi rahat, güvende ve gerçekten sevilmiş hissediyorum. Günüm nasıl geçmiş olursa olsun, senin sesin, gülüşün ya da aklıma düşmen bile içimi usulca sakinleştiriyor. Bunu bana hissettirebilmen o kadar kıymetli ki sevgilim. Belki her zaman en doğru kelimeleri bulamıyorum ama içimdeki şey çok net: Ben seni çok seviyorum.",
-  "Seninle daha çok anı biriktirmek, daha çok sarılmak, daha çok gülmek istiyorum. Sadece güzel günlerde değil, her günün içinde seninle olmaya gönlüm çok razı. İyi ki benim sevgilimsin, iyi ki kalbim seni bu kadar sevmiş. Ne olursa olsun sana baktığımda hep aynı şeyi hissediyorum: Sen benim için gerçekten çok özelsin.",
+  "Benim güzel sevgilim, birtanem Bilge...",
+  "Bazen hissettiklerimi sıradan cümlelerle anlatmaya çalıştığımda kelimeler o kadar kifayetsiz kalıyor ki. Sana olan sevgim; öyle sadece iyi günlerde parlayan bir heves değil, her sabah gözlerimi açtığımda içimde büyüyen derin bir kök gibi.",
+  "26 Haziran 2026 gününü ömrümün sonuna kadar kalbimin en baş köşesinde taşıyacağım. Karşında durup ellerini tutarak gözlerinin içine o soruyu sorduğumda kalbimin nasıl çarptığını bir bilsen... Gözlerindeki o eşsiz parıltıyla 'Evet!' dediğin an, bana dünyanın en büyük mutluluğunu ve onurunu yaşattın.",
+  "Sen benim hayatıma öyle zarif ve öyle yumuşacık girdin ki; içimdeki bütün yorgunlukları, gürültüleri tek bir tebessümünle sildin. Seninle el ele yürüdüğüm her sokak bana dünyanın en huzurlu caddesi gibi geliyor.",
+  "Dilerim ki ömrümüz boyunca ellerimiz hiç ayrılmasın sevgilim. Daha binlerce kahve içelim, binlerce kez birlikte kahkahalar atalım, her sabah gözlerimi senin güzel yüzünle açayım. Ben seninle her gün yeniden doğuyorum ve seni her gün biraz daha çok seviyorum.",
+  "İyi ki varsın sevgilim, iyi ki bir ömür benimlesin."
 ];
 
-const comfortNotes = [
-  "Kötü geçen bir günün sonunda seni düşünmek bile beni rahatlatıyor.",
-  "Sesini duyunca içimdeki gerginlik azalıyor sevgilim.",
-  "Yanımda olduğunda her şey biraz daha kolay geliyor.",
-  "Seninle konuşunca kalbim daha sakin atıyor.",
-  "Bana sevildiğimi hissettirişin çok iyi geliyor.",
-  "Senin varlığın bana güç değil sadece, huzur da veriyor.",
+// Aşk Sözleri Bulutu
+const sentimentQuotes = [
+  "İyi ki benim sevgilim olmuşsun",
+  "Gülüşün içimi aydınlatıyor",
+  "Senin yanında huzur buluyorum",
+  "Kalbim sana ait",
+  "Aklım hep sende",
+  "Bana en iyi gelen sensin",
+  "Hayatımı güzelleştirdin",
+  "En tatlı alışkanlığımsın",
+  "Sana hayranım",
+  "Sonsuzadek biz"
 ];
 
-const memoryWallNotes = [
-  "Burada sana bir kez daha hayran kalmıştım.",
-  "Bu anın içindeki mutluluk hâlâ yüzümde.",
-  "Özleyince dönüp baktığım anlardan biri.",
-  "Burada sadece fotoğraf yok, kalbimde kalan bir his var.",
-  "Birlikteyken zamanın ne kadar güzel aktığını hatırlatan an.",
-  "Sana sarılmak istememe sebep olan karelerden biri.",
-  "Bu fotoğrafta bile sana olan sevgim hissediliyor gibi geliyor.",
-  "İçimi usulca ısıtan anılardan biri bu.",
+// Vaatler
+const promises = [
+  { title: "Daima Yanında Olmak", text: "Ne olursa olsun, elini bırakmadan her fırtınada seninle limanda kalacağım." },
+  { title: "Gülüşünü Korumak", text: "Yüzündeki o çocuksu neşeyi ve gülüşü ömrüm yettiğince korumak için çabalayacağım." },
+  { title: "Birlikte Büyümek", text: "Her geçen gün sevgimizi daha da olgunlaştırıp, birbirimize hep aşkla bakacağız." }
 ];
 
-const videoLines = [
-  "Bazı anılar hareket edince daha da güzel oluyor, çünkü içindeki sen daha çok hissediliyor.",
-  "Seni izlemek bile bazen bütün günümü güzelleştirmeye yetiyor sevgilim.",
-  "Bu videolarda sadece bir an yok, sana bakarken hissettiğim o güzel şey de var.",
-  "Birlikte güldüğümüz saniyeler, tekrar tekrar dönüp izlemek isteyeceğim anlara dönüşüyor.",
-];
-
-const introPhoto = document.getElementById("introPhoto");
-const introBackdrop = document.getElementById("introBackdrop");
-const introLoveNote = document.getElementById("introLoveNote");
-const heroImg = document.getElementById("heroImg");
-const promiseImg = document.getElementById("promiseImg");
-const heroQuote = document.getElementById("heroQuote");
-const heroFloaters = document.getElementById("heroFloaters");
-const messagesGrid = document.getElementById("messagesGrid");
-const promiseList = document.getElementById("promiseList");
-const polaroidRow = document.getElementById("polaroidRow");
-const galleryMasonry = document.getElementById("galleryMasonry");
-const timelineList = document.getElementById("timelineList");
-const reasonsGrid = document.getElementById("reasonsGrid");
-const letterBody = document.getElementById("letterBody");
-const letterToggle = document.getElementById("letterToggle");
-const comfortGrid = document.getElementById("comfortGrid");
-const memoryWall = document.getElementById("memoryWall");
-const ribbonQuotesContainer = document.getElementById("ribbonQuotes");
-const phraseCloud = document.getElementById("phraseCloud");
-const videoGrid = document.getElementById("videoGrid");
-const featuredVideo = document.getElementById("featuredVideo");
-const videoSection = document.getElementById("videos");
-const songNote = document.getElementById("songNote");
-const songToggle = document.getElementById("songToggle");
-const songStatus = document.getElementById("songStatus");
-const fullDuration = document.getElementById("fullDuration");
-
+/* ═══════════════════════════════════════════════════════════════════════════
+   MÜZİK MOTORU & FLOATING VINYL PLAYER
+   ═══════════════════════════════════════════════════════════════════════════ */
 const loveSong = document.getElementById("loveSong");
-const cursorGlow = document.getElementById("cursorGlow");
-
-const prevVals = {};
-const heroFloaterImages = [];
-let musicStarted = false;
-let playPending = false;
-let musicScrollBindings = [];
-let quoteIndex = 0;
-const shuffledQuotes = shuffle(allQuotes);
-
-function shuffle(arr) {
-  return [...arr].sort(() => Math.random() - 0.5);
-}
-
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function uniqueSample(arr, count) {
-  return shuffle(arr).slice(0, Math.min(count, arr.length));
-}
-
-function pickDifferent(arr, exclude = []) {
-  const filtered = arr.filter((item) => !exclude.includes(item));
-  return pick(filtered.length ? filtered : arr);
-}
-
-function nextDelay(min = 5000, max = 10000) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function bindImageRecovery(image) {
-  if (!image || image.dataset.recoveryBound === "true") return;
-
-  image.dataset.recoveryBound = "true";
-  image.addEventListener("error", () => {
-    const nextSrc = pickDifferent(images, [image.currentSrc, image.getAttribute("src")].filter(Boolean));
-    if (!nextSrc || image.dataset.recoveryTried === nextSrc) {
-      image.closest(".gal-item, .pol-card, .hero-float, .intro-spotlight__photo")?.remove();
-      return;
-    }
-
-    image.dataset.recoveryTried = nextSrc;
-    image.src = nextSrc;
-  });
-}
-
-function swapVisualSource(el, src, instant = false) {
-  if (!el || !src) return;
-
-  bindImageRecovery(el);
-
-  if (instant || !el.getAttribute("src")) {
-    el.src = src;
-    return;
-  }
-
-  el.classList.add("is-swapping");
-
-  window.setTimeout(() => {
-    el.src = src;
-  }, 180);
-
-  const cleanup = () => {
-    el.classList.remove("is-swapping");
-    el.removeEventListener("load", cleanup);
-    el.removeEventListener("error", cleanup);
-  };
-
-  el.addEventListener("load", cleanup);
-  el.addEventListener("error", cleanup);
-}
-
-function cycleText(el, text) {
-  if (!el) return;
-  el.classList.add("is-fading");
-  window.setTimeout(() => {
-    el.textContent = text;
-    el.classList.remove("is-fading");
-  }, 180);
-}
-
-if (cursorGlow) {
-  document.addEventListener("mousemove", (event) => {
-    cursorGlow.style.left = `${event.clientX}px`;
-    cursorGlow.style.top = `${event.clientY}px`;
-  });
-}
-
-function createSparkleBurst(event) {
-  const container = document.getElementById("sparkleContainer");
-  if (!container) return;
-
-  for (let index = 0; index < 8; index += 1) {
-    const sparkle = document.createElement("span");
-    sparkle.className = "sparkle";
-    sparkle.textContent = index % 2 === 0 ? "✨" : "💕";
-    sparkle.style.left = `${event.clientX}px`;
-    sparkle.style.top = `${event.clientY}px`;
-    sparkle.style.setProperty("--dx", `${(Math.random() - 0.5) * 120}px`);
-    sparkle.style.setProperty("--dy", `${-30 - Math.random() * 90}px`);
-    sparkle.style.animationDelay = `${index * 0.02}s`;
-    container.appendChild(sparkle);
-    window.setTimeout(() => sparkle.remove(), 1300);
-  }
-}
-
-document.addEventListener("click", (event) => {
-  if (window.innerWidth > 640) {
-    createSparkleBurst(event);
-  }
-});
-
-function createPetals() {
-  const container = document.getElementById("petalsContainer");
-  const petalChars = ["🌸", "🌺", "💮", "🌼", "💕"];
-
-  for (let index = 0; index < 20; index += 1) {
-    const petal = document.createElement("div");
-    petal.className = "petal";
-    petal.textContent = pick(petalChars);
-    petal.style.left = `${Math.random() * 100}%`;
-    petal.style.animationDuration = `${7 + Math.random() * 9}s`;
-    petal.style.animationDelay = `${Math.random() * 12}s`;
-    petal.style.fontSize = `${0.75 + Math.random() * 0.9}rem`;
-    container.appendChild(petal);
-  }
-}
-
-function buildSongSection() {
-  if (songNote) {
-    songNote.textContent = pick(songNotes);
-  }
-}
-
-function buildIntro() {
-  if (!introPhoto || !introBackdrop || !introLoveNote) return;
-
-  const selected = pick(images);
-  swapVisualSource(introPhoto, selected, true);
-  introBackdrop.style.backgroundImage = `url("${selected}")`;
-  introLoveNote.textContent = pick(introLoveNotes);
-}
-
-function setupIntro() {
-  const overlay = document.getElementById("introOverlay");
-  const enterBtn = document.getElementById("introEnter");
-
-  if (!overlay || !enterBtn) return;
-
-  const closeIntro = () => {
-    tryPlayMusic();
-    overlay.classList.add("hidden");
-  };
-
-  enterBtn.addEventListener("click", closeIntro);
-
-  window.setTimeout(() => {
-    if (!overlay.classList.contains("hidden")) {
-      overlay.classList.add("hidden");
-      tryPlayMusic();
-    }
-  }, 5600);
-}
-
-function setupScrollMusic() {
-  if (!loveSong) return;
-
-  cleanupScrollMusicBindings();
-
-  const startOnScroll = (event) => {
-    if (event?.target?.closest?.("#songToggle")) return;
-
-    if (!musicStarted) {
-      tryPlayMusic();
-    }
-  };
-
-  musicScrollBindings = [
-    ["scroll", startOnScroll, { passive: true }],
-    ["wheel", startOnScroll, { passive: true }],
-    ["touchstart", startOnScroll, { passive: true }],
-    ["touchmove", startOnScroll, { passive: true }],
-    ["pointerdown", startOnScroll, { passive: true }],
-    ["keydown", startOnScroll, false],
-  ];
-
-  musicScrollBindings.forEach(([eventName, handler, options]) => {
-    window.addEventListener(eventName, handler, options);
-  });
-}
-
-function setMusicPlaying(playing) {
-  if (!loveSong) return;
-  loveSong.dataset.playing = playing ? "true" : "false";
-
-  if (songToggle) {
-    songToggle.dataset.state = playing ? "pause" : "play";
-    songToggle.textContent = playing ? "Müziği Durdur" : "Müziği Çal";
-  }
-
-  if (songStatus) {
-    songStatus.textContent = playing
-      ? "Şarkımız çalıyor sevgilim. İstersen buradan durdurabilirsin."
-      : "Şarkı hazır sevgilim. Dokununca ya da aşağı kaydırınca tekrar başlayacak.";
-  }
-}
-
-function cleanupScrollMusicBindings() {
-  if (!musicScrollBindings.length) return;
-
-  musicScrollBindings.forEach(([eventName, handler, options]) => {
-    window.removeEventListener(eventName, handler, options);
-  });
-
-  musicScrollBindings = [];
-}
-
-async function tryPlayMusic() {
-  if (musicStarted || playPending || !loveSong) return;
-
-  playPending = true;
-  try {
-    loveSong.volume = 0.8;
-    loveSong.muted = false;
-    await loveSong.play();
-    musicStarted = true;
-    setMusicPlaying(true);
-    cleanupScrollMusicBindings();
-  } catch (error) {
-    // Tarayıcı autoplay politikası engelledi — scroll/touch eventleri aktif kalmaya devam eder
-    setMusicPlaying(false);
-  } finally {
-    playPending = false;
-  }
-}
-
-async function toggleMusic() {
-  if (!loveSong) return;
-
-  if (!loveSong.paused) {
-    loveSong.pause();
-    musicStarted = false;
-    setMusicPlaying(false);
-    setupScrollMusic();
-    return;
-  }
-
-  try {
-    loveSong.volume = 0.8;
-    loveSong.muted = false;
-    await loveSong.play();
-    musicStarted = true;
-    setMusicPlaying(true);
-    cleanupScrollMusicBindings();
-  } catch (error) {
-    setMusicPlaying(false);
-  }
-}
-
-function setupMusicControls() {
-  if (!loveSong) return;
-
-  setMusicPlaying(false);
-
-  if (songToggle) {
-    songToggle.addEventListener("pointerdown", (event) => {
-      event.stopPropagation();
-    });
-
-    songToggle.addEventListener("touchstart", (event) => {
-      event.stopPropagation();
-    }, { passive: true });
-
-    songToggle.addEventListener("click", (event) => {
-      event.stopPropagation();
-      toggleMusic();
-    });
-  }
-
-  loveSong.addEventListener("play", () => {
-    musicStarted = true;
-    setMusicPlaying(true);
-  });
-
-  loveSong.addEventListener("pause", () => {
-    if (loveSong.ended) return;
-    musicStarted = false;
-    setMusicPlaying(false);
-  });
-
-  loveSong.addEventListener("error", () => {
-    musicStarted = false;
-    setMusicPlaying(false);
-    if (songStatus) {
-      songStatus.textContent = "Şarkıyı burada açamadım sevgilim. Dosya yolunu bir daha kontrol edeceğim.";
-    }
-  });
-}
-
-function createHeroFloaters() {
-  heroFloaters.innerHTML = "";
-  heroFloaterImages.length = 0;
-
-  const positions = [
-    { top: "8%", left: "-15%", r: "-6deg", d: "0s" },
-    { top: "55%", right: "-12%", r: "5deg", d: "0.5s" },
-    { top: "78%", left: "-10%", r: "3deg", d: "1s" },
-  ];
-
-  positions.forEach((position) => {
-    const card = document.createElement("div");
-    const image = document.createElement("img");
-
-    card.className = "hero-float";
-    card.style.top = position.top;
-    if (position.left) card.style.left = position.left;
-    if (position.right) card.style.right = position.right;
-    card.style.setProperty("--r", position.r);
-    card.style.setProperty("--d", position.d);
-
-    image.alt = "Anımız";
-    image.className = "image-switch";
-
-    card.appendChild(image);
-    heroFloaters.appendChild(card);
-    heroFloaterImages.push(image);
-  });
-}
-
-function refreshHeroVisuals(instant = false) {
-  const selected = uniqueSample(images, 5);
-
-  swapVisualSource(heroImg, selected[0], instant);
-  swapVisualSource(promiseImg, selected[1] || selected[0], instant);
-
-  heroFloaterImages.forEach((image, index) => {
-    swapVisualSource(image, selected[index + 2] || selected[0], instant);
-  });
-
-  if (instant) {
-    heroQuote.textContent = pick(allQuotes);
+const floatingVinylPlayer = document.getElementById("floatingVinylPlayer");
+const vinylToggleBtn = document.getElementById("vinylToggleBtn");
+const vinylPlayAction = document.getElementById("vinylPlayAction");
+const vinylPrevBtn = document.getElementById("vinylPrevBtn");
+const vinylNextBtn = document.getElementById("vinylNextBtn");
+const vinylSongTitle = document.getElementById("vinylSongTitle");
+const vinylPlaylistBadge = document.getElementById("vinylPlaylistBadge");
+
+const lovePlaylist = [
+  { title: "Aşkımızın Melodisi", src: "ask.mp3", label: "BİZİM ŞARKIMIZ · 1 / 3" },
+  { title: "Şivesi Sensin Aşkın", src: "sivesi.mp3", label: "BİZİM ŞARKIMIZ · 2 / 3" },
+  { title: "En Güzel Tesadüfüm", src: "tesadufum.mp3", label: "BİZİM ŞARKIMIZ · 3 / 3" }
+];
+let currentTrackIndex = 0;
+let isAudioPlaying = false;
+
+function updateAudioUI(playing) {
+  isAudioPlaying = playing;
+  if (playing) {
+    floatingVinylPlayer.classList.add("is-playing");
+    vinylPlayAction.innerHTML = '<span class="play-icon">❚❚</span>';
   } else {
-    cycleText(heroQuote, pick(allQuotes));
+    floatingVinylPlayer.classList.remove("is-playing");
+    vinylPlayAction.innerHTML = '<span class="play-icon">▶</span>';
   }
 }
 
-function startHeroRotation() {
-  const rotate = () => {
-    refreshHeroVisuals();
-    window.setTimeout(rotate, nextDelay());
-  };
-
-  window.setTimeout(rotate, nextDelay());
-}
-
-function buildHero() {
-  createHeroFloaters();
-  refreshHeroVisuals(true);
-  startHeroRotation();
-}
-
-function buildMessages() {
-  messagesGrid.innerHTML = "";
-
-  messages.forEach((message) => {
-    const card = document.createElement("article");
-    card.className = "msg-card reveal";
-    card.innerHTML = `
-      <span class="msg-icon">${message.icon}</span>
-      <h3>${message.title}</h3>
-      <p>${message.text}</p>
-    `;
-    messagesGrid.appendChild(card);
-  });
-}
-
-function buildTimeline() {
-  if (!timelineList) return;
-
-  timelineList.innerHTML = "";
-  timelineEvents.forEach((event) => {
-    const article = document.createElement("article");
-    article.className = "timeline-card reveal";
-    article.innerHTML = `
-      <p class="timeline-date">${event.date}</p>
-      <h3>${event.title}</h3>
-      <p>${event.text}</p>
-    `;
-    timelineList.appendChild(article);
-  });
-}
-
-function buildPhraseCloud() {
-  if (!phraseCloud) return;
-
-  phraseCloud.innerHTML = "";
-
-  shuffle(phraseCloudItems).forEach((item) => {
-    const chip = document.createElement("span");
-    chip.className = "phrase-chip";
-    chip.textContent = item;
-    phraseCloud.appendChild(chip);
-  });
-}
-
-function buildPromise() {
-  promiseList.innerHTML = "";
-
-  promiseNotes.forEach((note) => {
-    const item = document.createElement("div");
-    item.className = "promise-item reveal";
-    item.innerHTML = `
-      <span class="pi-icon">${note.icon}</span>
-      <div>
-        <h4>${note.title}</h4>
-        <p>${note.text}</p>
-      </div>
-    `;
-    promiseList.appendChild(item);
-  });
-}
-
-function buildReasons() {
-  if (!reasonsGrid) return;
-
-  reasonsGrid.innerHTML = "";
-  loveReasons.forEach((reason, index) => {
-    const card = document.createElement("article");
-    card.className = "reason-card reveal";
-    card.innerHTML = `
-      <span class="reason-index">${String(index + 1).padStart(2, "0")}</span>
-      <p>${reason}</p>
-    `;
-    reasonsGrid.appendChild(card);
-  });
-}
-
-function buildLetter() {
-  if (!letterBody || !letterToggle) return;
-
-  letterBody.innerHTML = "";
-  letterParagraphs.forEach((paragraph) => {
-    const p = document.createElement("p");
-    p.textContent = paragraph;
-    letterBody.appendChild(p);
-  });
-
-  letterToggle.addEventListener("click", () => {
-    const isOpen = letterBody.classList.toggle("is-open");
-    letterToggle.textContent = isOpen ? "Mektubu kapat" : "Mektubu aç";
-    letterToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-  });
-}
-
-function buildComfort() {
-  if (!comfortGrid) return;
-
-  comfortGrid.innerHTML = "";
-  comfortNotes.forEach((note) => {
-    const card = document.createElement("article");
-    card.className = "comfort-card reveal";
-    card.innerHTML = `<p>${note}</p>`;
-    comfortGrid.appendChild(card);
-  });
-}
-
-function buildGallery() {
-  const shuffled = shuffle(images);
-
-  polaroidRow.innerHTML = "";
-  galleryMasonry.innerHTML = "";
-
-  const rotations = [-5, 3, -3, 6, -4, 2, -6, 4, -2, 5];
-  shuffled.slice(0, 10).forEach((src, index) => {
-    const card = document.createElement("div");
-    const image = document.createElement("img");
-    const caption = document.createElement("p");
-
-    card.className = "pol-card";
-    card.style.setProperty("--r", `${rotations[index % rotations.length]}deg`);
-
-    image.src = src;
-    image.alt = "Anımız";
-    image.loading = "lazy";
-    bindImageRecovery(image);
-
-    caption.className = "pol-caption";
-    caption.textContent = captions[index % captions.length];
-
-    card.appendChild(image);
-    card.appendChild(caption);
-    polaroidRow.appendChild(card);
-  });
-
-  shuffled.forEach((src, index) => {
-    const item = document.createElement("div");
-    const image = document.createElement("img");
-
-    item.className = "gal-item reveal";
-    image.src = src;
-    image.alt = `Galeri fotoğrafı ${index + 1}`;
-    image.loading = "lazy";
-    bindImageRecovery(image);
-
-    item.appendChild(image);
-    item.addEventListener("click", () => openLightbox(src));
-    galleryMasonry.appendChild(item);
-  });
-}
-
-function buildMemoryWall() {
-  if (!memoryWall) return;
-
-  memoryWall.innerHTML = "";
-  uniqueSample(images, 6).forEach((src, index) => {
-    const card = document.createElement("article");
-    card.className = "memory-card reveal";
-    card.innerHTML = `
-      <img src="${src}" alt="Anı duvarı fotoğrafı ${index + 1}" loading="lazy" />
-      <p>${memoryWallNotes[index % memoryWallNotes.length]}</p>
-    `;
-    const img = card.querySelector("img");
-    bindImageRecovery(img);
-    card.addEventListener("click", () => openLightbox(src));
-    memoryWall.appendChild(card);
-  });
-}
-
-function createLightbox() {
-  const existing = document.getElementById("lightbox");
-  if (existing) existing.remove();
-
-  const lightbox = document.createElement("div");
-  lightbox.className = "lightbox";
-  lightbox.id = "lightbox";
-  lightbox.innerHTML = `
-    <img id="lightboxImg" src="" alt="Büyük fotoğraf" />
-    <button class="lightbox-close" id="lightboxClose">✕</button>
-  `;
-
-  document.body.appendChild(lightbox);
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox || event.target.id === "lightboxClose") {
-      closeLightbox();
-    }
-  });
-}
-
-function createVideoLightbox() {
-  const existing = document.getElementById("videoLightbox");
-  if (existing) existing.remove();
-
-  const lightbox = document.createElement("div");
-  lightbox.className = "lightbox video-lightbox";
-  lightbox.id = "videoLightbox";
-  lightbox.innerHTML = `
-    <video id="lightboxVideo" controls autoplay playsinline></video>
-    <button class="lightbox-close" id="videoLightboxClose">✕</button>
-  `;
-
-  document.body.appendChild(lightbox);
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox || event.target.id === "videoLightboxClose") {
-      closeVideoLightbox();
-    }
-  });
-}
-
-function openLightbox(src) {
-  const lightbox = document.getElementById("lightbox");
-  const image = document.getElementById("lightboxImg");
-
-  if (!lightbox || !image) return;
-
-  image.src = src;
-  lightbox.classList.add("open");
-}
-
-function closeLightbox() {
-  const lightbox = document.getElementById("lightbox");
-  if (lightbox) lightbox.classList.remove("open");
-}
-
-function openVideoLightbox(src) {
-  const lightbox = document.getElementById("videoLightbox");
-  const video = document.getElementById("lightboxVideo");
-
-  if (!lightbox || !video) return;
-
-  video.src = src;
-  video.load();
-  lightbox.classList.add("open");
-  video.play().catch(() => {});
-}
-
-function closeVideoLightbox() {
-  const lightbox = document.getElementById("videoLightbox");
-  const video = document.getElementById("lightboxVideo");
-
-  if (!lightbox || !video) return;
-
-  video.pause();
-  lightbox.classList.remove("open");
-  video.removeAttribute("src");
-  video.load();
-}
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeLightbox();
-    closeVideoLightbox();
+function loadTrack(index, autoPlay = false) {
+  if (!loveSong) return;
+  currentTrackIndex = (index + lovePlaylist.length) % lovePlaylist.length;
+  const track = lovePlaylist[currentTrackIndex];
+  
+  loveSong.src = track.src;
+  if (vinylSongTitle) vinylSongTitle.textContent = track.title;
+  if (vinylPlaylistBadge) vinylPlaylistBadge.textContent = track.label;
+  
+  if (autoPlay) {
+    playLoveSong();
   }
+}
+
+async function playLoveSong() {
+  if (!loveSong) return;
+  try {
+    loveSong.volume = 0.75;
+    await loveSong.play();
+    updateAudioUI(true);
+  } catch (err) {
+    console.log("Autoplay engellendi, kullanıcı etkileşimi bekleniyor.");
+    updateAudioUI(false);
+  }
+}
+
+function pauseLoveSong() {
+  if (!loveSong) return;
+  loveSong.pause();
+  updateAudioUI(false);
+}
+
+function toggleAudio() {
+  if (isAudioPlaying) {
+    pauseLoveSong();
+  } else {
+    playLoveSong();
+  }
+}
+
+function nextTrack(autoPlay = true) {
+  loadTrack(currentTrackIndex + 1, autoPlay);
+}
+
+function prevTrack(autoPlay = true) {
+  loadTrack(currentTrackIndex - 1, autoPlay);
+}
+
+if (vinylToggleBtn) vinylToggleBtn.addEventListener("click", toggleAudio);
+if (vinylPlayAction) vinylPlayAction.addEventListener("click", (e) => {
+  e.stopPropagation();
+  toggleAudio();
+});
+if (vinylNextBtn) vinylNextBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  nextTrack(true);
+});
+if (vinylPrevBtn) vinylPrevBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  prevTrack(true);
 });
 
-function buildDailyQuote() {
-  const el = document.getElementById("dailyQuote");
-  const btn = document.getElementById("dailyBtn");
-
-  if (!el || !btn) return;
-
-  el.textContent = shuffledQuotes[quoteIndex];
-
-  btn.addEventListener("click", () => {
-    el.classList.add("fade");
-    window.setTimeout(() => {
-      quoteIndex = (quoteIndex + 1) % shuffledQuotes.length;
-      el.textContent = shuffledQuotes[quoteIndex];
-      el.classList.remove("fade");
-    }, 400);
+// Şarkı bittiğinde otomatik sonraki şarkıya geçme
+if (loveSong) {
+  loveSong.addEventListener("ended", () => {
+    nextTrack(true);
   });
 }
 
-function buildRibbonQuotes() {
-  ribbonQuotesContainer.innerHTML = "";
+// Sayfada ilk etkileşimle müziği başlatma denemesi
+document.addEventListener("click", function startOnFirstInteraction() {
+  if (!isAudioPlaying && loveSong && loveSong.paused) {
+    playLoveSong();
+  }
+  document.removeEventListener("click", startOnFirstInteraction);
+}, { once: true });
 
-  shuffle(ribbonQuotes)
-    .slice(0, 3)
-    .forEach((quote) => {
-      const card = document.createElement("div");
-      card.className = "rq-card reveal";
-      card.textContent = quote;
-      ribbonQuotesContainer.appendChild(card);
-    });
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   AÇILIŞ KARŞILAMASI (INTRO CURTAIN)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const introCurtain = document.getElementById("introCurtain");
+const enterSiteBtn = document.getElementById("enterSiteBtn");
 
-function setFeaturedVideo(src, index) {
-  if (!featuredVideo || !src) return;
-
-  featuredVideo.src = src;
-  featuredVideo.dataset.activeVideo = src;
-  featuredVideo.load();
-  featuredVideo.play().catch(() => {});
-
-  document.querySelectorAll(".video-card").forEach((card) => {
-    card.classList.toggle("active", card.dataset.videoSrc === src);
+if (enterSiteBtn && introCurtain) {
+  enterSiteBtn.addEventListener("click", () => {
+    playLoveSong();
+    introCurtain.classList.add("hidden");
+    setTimeout(() => {
+      introCurtain.style.display = "none";
+    }, 950);
   });
 }
 
-function buildVideos() {
-  if (!videoSection) return;
+/* ═══════════════════════════════════════════════════════════════════════════
+   CANVAS PETALS & STARDUST PARTICLES ENGINE
+   ═══════════════════════════════════════════════════════════════════════════ */
+const canvas = document.getElementById("particleCanvas");
+const ctx = canvas ? canvas.getContext("2d") : null;
+let particles = [];
 
-  if (!videos.length) {
-    videoSection.style.display = "none";
-    return;
+function resizeCanvas() {
+  if (!canvas) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+class Particle {
+  constructor() {
+    this.reset(true);
   }
 
-  videoSection.style.display = "";
-  videoGrid.innerHTML = "";
+  reset(initial = false) {
+    this.x = Math.random() * (canvas ? canvas.width : window.innerWidth);
+    this.y = initial ? Math.random() * (canvas ? canvas.height : window.innerHeight) : -20;
+    this.size = Math.random() * 8 + 6;
+    this.speedY = Math.random() * 1.2 + 0.6;
+    this.speedX = Math.sin(Math.random() * Math.PI) * 0.8 - 0.4;
+    this.rotation = Math.random() * 360;
+    this.rotationSpeed = (Math.random() - 0.5) * 1.5;
+    this.opacity = Math.random() * 0.55 + 0.25;
+    this.type = Math.random() > 0.4 ? "petal" : "sparkle"; // gül yaprağı veya altın parıltı
+  }
 
-  videos.forEach((src, index) => {
-    const card = document.createElement("button");
-    const video = document.createElement("video");
+  update() {
+    this.y += this.speedY;
+    this.x += this.speedX;
+    this.rotation += this.rotationSpeed;
 
-    card.type = "button";
-    card.className = "video-card reveal";
-    card.dataset.videoSrc = src;
+    if (canvas && this.y > canvas.height + 20) {
+      this.reset();
+    }
+  }
 
-    video.src = src;
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.preload = "metadata";
+  draw() {
+    if (!ctx) return;
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate((this.rotation * Math.PI) / 180);
+    ctx.globalAlpha = this.opacity;
 
-    card.appendChild(video);
-    card.addEventListener("mouseenter", () => video.play().catch(() => {}));
-    card.addEventListener("mouseleave", () => {
-      video.pause();
-      video.currentTime = 0;
-    });
-    card.addEventListener("click", () => {
-      setFeaturedVideo(src, index);
-      openVideoLightbox(src);
-    });
-
-    videoGrid.appendChild(card);
-  });
-
-  setFeaturedVideo(videos[0], 0);
-  featuredVideo.addEventListener("click", () => openVideoLightbox(featuredVideo.dataset.activeVideo || videos[0]));
+    if (this.type === "petal") {
+      ctx.fillStyle = "#e89ba7";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, this.size, this.size * 1.6, Math.PI / 4, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.fillStyle = "#d4af37";
+      ctx.beginPath();
+      ctx.arc(0, 0, this.size * 0.35, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
 }
 
-function getCalendarParts(start, end) {
-  let years = end.getFullYear() - start.getFullYear();
-  let months = end.getMonth() - start.getMonth();
-  let days = end.getDate() - start.getDate();
+if (canvas && ctx) {
+  const particleCount = window.innerWidth < 768 ? 25 : 55;
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function renderParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p) => {
+      p.update();
+      p.draw();
+    });
+    requestAnimationFrame(renderParticles);
+  }
+  renderParticles();
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CUSTOM CURSOR (DESKTOP)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const cursorDot = document.getElementById("cursorDot");
+const cursorRing = document.getElementById("cursorRing");
+
+if (cursorDot && cursorRing) {
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursorDot.style.left = `${mouseX}px`;
+    cursorDot.style.top = `${mouseY}px`;
+  });
+
+  function animateCursorRing() {
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+    cursorRing.style.left = `${ringX}px`;
+    cursorRing.style.top = `${ringY}px`;
+    requestAnimationFrame(animateCursorRing);
+  }
+  animateCursorRing();
+
+  document.querySelectorAll("button, a, .polaroid-card, .masonry-item, .wax-seal").forEach((el) => {
+    el.addEventListener("mouseenter", () => document.body.classList.add("cursor-hover"));
+    el.addEventListener("mouseleave", () => document.body.classList.remove("cursor-hover"));
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ZAMANIN KALP ATIŞI (LIVE LOVE COUNTER)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const cntYears = document.getElementById("cntYears");
+const cntMonths = document.getElementById("cntMonths");
+const cntDays = document.getElementById("cntDays");
+const cntHours = document.getElementById("cntHours");
+const cntMinutes = document.getElementById("cntMinutes");
+const cntSeconds = document.getElementById("cntSeconds");
+
+const totalDaysEl = document.getElementById("totalDays");
+const totalHoursEl = document.getElementById("totalHours");
+const totalMinutesEl = document.getElementById("totalMinutes");
+const totalSecondsEl = document.getElementById("totalSeconds");
+const fullDurationText = document.getElementById("fullDurationText");
+const heroBadgeDays = document.getElementById("heroBadgeDays");
+
+function updateLoveCounter() {
+  const startDate = new Date(RELATIONSHIP_START);
+  const now = new Date();
+
+  let diff = now.getTime() - startDate.getTime();
+  const isFuture = diff < 0;
+  if (isFuture) diff = Math.abs(diff);
+
+  const totalSecs = Math.floor(diff / 1000);
+  const totalMins = Math.floor(totalSecs / 60);
+  const totalHrs = Math.floor(totalMins / 60);
+  const totalDys = Math.floor(totalHrs / 24);
+
+  // Yıl, Ay, Gün detaylı hesaplama
+  let years = now.getFullYear() - startDate.getFullYear();
+  let months = now.getMonth() - startDate.getMonth();
+  let days = now.getDate() - startDate.getDate();
 
   if (days < 0) {
-    const previousMonthDayCount = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
-    days += previousMonthDayCount;
-    months -= 1;
+    months--;
+    const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    days += prevMonthDays;
   }
-
   if (months < 0) {
+    years--;
     months += 12;
-    years -= 1;
   }
+  if (years < 0) years = 0;
+  if (months < 0) months = 0;
+  if (days < 0) days = 0;
 
-  return { years, months, days };
+  const hours = now.getHours();
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+
+  if (cntYears) cntYears.textContent = years;
+  if (cntMonths) cntMonths.textContent = months;
+  if (cntDays) cntDays.textContent = days;
+  if (cntHours) cntHours.textContent = hours < 10 ? "0" + hours : hours;
+  if (cntMinutes) cntMinutes.textContent = minutes < 10 ? "0" + minutes : minutes;
+  if (cntSeconds) cntSeconds.textContent = seconds < 10 ? "0" + seconds : seconds;
+
+  if (totalDaysEl) totalDaysEl.textContent = totalDys.toLocaleString("tr-TR");
+  if (totalHoursEl) totalHoursEl.textContent = totalHrs.toLocaleString("tr-TR");
+  if (totalMinutesEl) totalMinutesEl.textContent = totalMins.toLocaleString("tr-TR");
+  if (totalSecondsEl) totalSecondsEl.textContent = totalSecs.toLocaleString("tr-TR");
+  if (heroBadgeDays) heroBadgeDays.textContent = totalDys;
+
+  if (fullDurationText) {
+    fullDurationText.textContent = `${totalDys} gün, ${hours} saat, ${minutes} dakika, ${seconds} saniyedir kalbimdesin sevgilim.`;
+  }
 }
 
-function animateBump(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const card = el.closest(".cg-item");
-  card?.classList.add("bump");
-  window.setTimeout(() => card?.classList.remove("bump"), 200);
+setInterval(updateLoveCounter, 1000);
+updateLoveCounter();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BANA BİR NEDEN FISILDA (WHISPER PILL)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const whisperText = document.getElementById("whisperText");
+const whisperRefreshBtn = document.getElementById("whisperRefreshBtn");
+let currentWhisperIdx = 0;
+
+function refreshWhisper() {
+  if (!whisperText) return;
+  currentWhisperIdx = (currentWhisperIdx + 1) % loveWhispers.length;
+  whisperText.style.opacity = "0";
+  setTimeout(() => {
+    whisperText.textContent = `"${loveWhispers[currentWhisperIdx]}"`;
+    whisperText.style.opacity = "1";
+  }, 250);
 }
 
-function updateCounter() {
-  const start = new Date(RELATIONSHIP_START);
-  const now = new Date();
-  const diff = Math.max(0, now - start);
-  const totalSeconds = Math.floor(diff / 1000);
-  const totalMinutes = Math.floor(totalSeconds / 60);
-  const totalHours = Math.floor(totalMinutes / 60);
-  const totalDays = Math.floor(totalHours / 24);
-  const { years, months, days } = getCalendarParts(start, now);
-  const remainderHours = totalHours % 24;
-  const remainderMinutes = totalMinutes % 60;
-  const remainderSeconds = totalSeconds % 60;
+if (whisperRefreshBtn) {
+  whisperRefreshBtn.addEventListener("click", refreshWhisper);
+}
 
-  const badge = document.getElementById("badgeDays");
-  if (badge) badge.textContent = totalDays.toLocaleString("tr-TR");
+/* ═══════════════════════════════════════════════════════════════════════════
+   HERO GÖRSELİ DÖNÜŞÜMÜ
+   ═══════════════════════════════════════════════════════════════════════════ */
+const heroImg = document.getElementById("heroImg");
+if (heroImg && images.length > 0) {
+  heroImg.src = images[0];
+  let heroIdx = 0;
+  setInterval(() => {
+    heroIdx = (heroIdx + 1) % Math.min(images.length, 12);
+    heroImg.style.opacity = "0.7";
+    setTimeout(() => {
+      heroImg.src = images[heroIdx];
+      heroImg.style.opacity = "1";
+    }, 400);
+  }, 7000);
+}
 
-  const values = {
-    yearsValue: years,
-    monthsValue: months,
-    daysValue: days,
-    hoursValue: remainderHours,
-    minutesValue: remainderMinutes,
-    secondsValue: remainderSeconds,
-  };
+/* ═══════════════════════════════════════════════════════════════════════════
+   INTERACTIVE WAX SEAL LETTER (Balmumu Mühürlü Zarf & Mektup)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const envelopeBox = document.getElementById("envelopeBox");
+const waxSealBtn = document.getElementById("waxSealBtn");
+const closeLetterBtn = document.getElementById("closeLetterBtn");
+const letterHeartBtn = document.getElementById("letterHeartBtn");
+const letterContent = document.getElementById("letterContent");
 
-  Object.entries(values).forEach(([id, value]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
+if (letterContent) {
+  letterContent.innerHTML = letterParagraphs.map(p => `<p>${p}</p>`).join("");
+}
 
-    if (prevVals[id] !== value) {
-      el.textContent = value;
-      if (prevVals[id] !== undefined) animateBump(id);
-      prevVals[id] = value;
+if (waxSealBtn && envelopeBox) {
+  waxSealBtn.addEventListener("click", () => {
+    envelopeBox.classList.add("is-opened");
+    // Hafif yumuşak bir ışıltı/kalp patlaması
+    if (typeof spawnPopHeart === "function") {
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          const rect = waxSealBtn.getBoundingClientRect();
+          const fakeE = { clientX: rect.left + rect.width / 2 + (Math.random() * 40 - 20), clientY: rect.top + (Math.random() * 40 - 20) };
+          spawnPopHeart(document.body, fakeE);
+        }, i * 100);
+      }
     }
   });
+}
 
-  document.getElementById("totalDays").textContent = totalDays.toLocaleString("tr-TR");
-  document.getElementById("totalHours").textContent = totalHours.toLocaleString("tr-TR");
-  document.getElementById("totalMinutes").textContent = totalMinutes.toLocaleString("tr-TR");
-  document.getElementById("totalSeconds").textContent = totalSeconds.toLocaleString("tr-TR");
+if (closeLetterBtn && envelopeBox) {
+  closeLetterBtn.addEventListener("click", () => {
+    envelopeBox.classList.remove("is-opened");
+    envelopeBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
 
-  if (fullDuration) {
-    fullDuration.textContent =
-      `${years} yıl, ${months} ay, ${days} gün — ${remainderHours} saat, ` +
-      `${remainderMinutes} dakika ve ${remainderSeconds} saniyedir aynı kalbin içinde büyüyen ` +
-      `çok güzel bir hikayesiniz. 💕`;
+if (letterHeartBtn) {
+  letterHeartBtn.addEventListener("click", () => {
+    if (typeof triggerProposalCelebration === "function") {
+      triggerProposalCelebration();
+    }
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3D POLAROID & DOUBLE TAP HEART POP
+   ═══════════════════════════════════════════════════════════════════════════ */
+const polaroidDeck = document.getElementById("polaroidDeck");
+
+function spawnPopHeart(target, e) {
+  const heart = document.createElement("div");
+  heart.className = "pop-heart";
+  heart.textContent = "♥";
+  target.appendChild(heart);
+  setTimeout(() => heart.remove(), 800);
+}
+
+if (polaroidDeck) {
+  const showcaseCount = Math.min(images.length, 8);
+  polaroidDeck.innerHTML = "";
+
+  for (let i = 0; i < showcaseCount; i++) {
+    const memory = polaroidMemories[i % polaroidMemories.length];
+    const imgSrc = images[i];
+
+    const card = document.createElement("div");
+    card.className = "polaroid-card";
+    card.innerHTML = `
+      <div class="polaroid-inner">
+        <div class="polaroid-front">
+          <div class="polaroid-img-box">
+            <img class="polaroid-img" src="${imgSrc}" alt="${memory.title}" loading="lazy" />
+          </div>
+          <div class="polaroid-caption-front">
+            <span class="p-title">${memory.title}</span>
+            <span class="p-hint">↺ Çevirmek için dokun</span>
+          </div>
+        </div>
+        <div class="polaroid-back">
+          <div class="back-stamp">❦</div>
+          <p class="back-note">"${memory.note}"</p>
+          <span class="back-date">${memory.date}</span>
+        </div>
+      </div>
+    `;
+
+    // Çift tıklama kalp patlatma
+    let lastTap = 0;
+    card.addEventListener("click", (e) => {
+      const now = Date.now();
+      if (now - lastTap < 300) {
+        spawnPopHeart(card, e);
+      }
+      lastTap = now;
+      card.classList.toggle("is-flipped");
+    });
+
+    polaroidDeck.appendChild(card);
   }
 }
 
-function setupScrollReveal() {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
+/* ═══════════════════════════════════════════════════════════════════════════
+   MEMORY WALL (MASONRY GALLERY) & LIGHTBOX
+   ═══════════════════════════════════════════════════════════════════════════ */
+const masonryGallery = document.getElementById("masonryGallery");
+const luxuryLightbox = document.getElementById("luxuryLightbox");
+const lightboxMediaContainer = document.getElementById("lightboxMediaContainer");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const lightboxCounter = document.getElementById("lightboxCounter");
+const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+const lightboxPrev = document.getElementById("lightboxPrev");
+const lightboxNext = document.getElementById("lightboxNext");
+const lightboxHeartBtn = document.getElementById("lightboxHeartBtn");
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+let currentMediaIndex = 0;
+
+function openLightbox(index) {
+  if (!luxuryLightbox || !images[index]) return;
+  currentMediaIndex = index;
+  updateLightboxContent();
+  luxuryLightbox.showModal();
 }
 
-createPetals();
-buildSongSection();
-buildIntro();
-setupIntro();
-setupMusicControls();
-setupScrollMusic();
-buildHero();
-buildTimeline();
-buildMessages();
-buildPhraseCloud();
-buildReasons();
-buildLetter();
-buildPromise();
-buildComfort();
-buildGallery();
-buildMemoryWall();
-buildVideos();
-buildDailyQuote();
-buildRibbonQuotes();
-createLightbox();
-createVideoLightbox();
-updateCounter();
-window.setInterval(updateCounter, 1000);
-window.requestAnimationFrame(() => setupScrollReveal());
+function updateLightboxContent() {
+  if (!lightboxMediaContainer) return;
+  const src = images[currentMediaIndex];
+  lightboxMediaContainer.innerHTML = `<img src="${src}" alt="Anı Fotoğrafı" />`;
+  if (lightboxCounter) lightboxCounter.textContent = `${currentMediaIndex + 1} / ${images.length}`;
+  if (lightboxCaption) lightboxCaption.textContent = `Bizim en güzel anlarımızdan biri · ${currentMediaIndex + 1}`;
+}
+
+function closeLightboxModal() {
+  if (luxuryLightbox) luxuryLightbox.close();
+}
+
+if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightboxModal);
+if (lightboxBackdrop) lightboxBackdrop.addEventListener("click", closeLightboxModal);
+
+if (lightboxPrev) {
+  lightboxPrev.addEventListener("click", () => {
+    currentMediaIndex = (currentMediaIndex - 1 + images.length) % images.length;
+    updateLightboxContent();
+  });
+}
+
+if (lightboxNext) {
+  lightboxNext.addEventListener("click", () => {
+    currentMediaIndex = (currentMediaIndex + 1) % images.length;
+    updateLightboxContent();
+  });
+}
+
+if (lightboxHeartBtn) {
+  lightboxHeartBtn.addEventListener("click", (e) => {
+    spawnPopHeart(lightboxMediaContainer, e);
+  });
+}
+
+// Klavye kontrolleri
+window.addEventListener("keydown", (e) => {
+  if (!luxuryLightbox || !luxuryLightbox.open) return;
+  if (e.key === "Escape") closeLightboxModal();
+  if (e.key === "ArrowLeft" && lightboxPrev) lightboxPrev.click();
+  if (e.key === "ArrowRight" && lightboxNext) lightboxNext.click();
+});
+
+if (masonryGallery) {
+  masonryGallery.innerHTML = "";
+  images.forEach((imgSrc, idx) => {
+    const item = document.createElement("div");
+    item.className = "masonry-item";
+    item.innerHTML = `
+      <img src="${imgSrc}" alt="Anı ${idx + 1}" loading="lazy" />
+      <div class="masonry-overlay">
+        <span>Büyütmek için tıkla ❦</span>
+      </div>
+    `;
+    item.addEventListener("click", () => openLightbox(idx));
+    masonryGallery.appendChild(item);
+  });
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOVE CINEMA (VIDEO TIYATROSU)
+   ═══════════════════════════════════════════════════════════════════════════ */
+const mainFeaturedVideo = document.getElementById("mainFeaturedVideo");
+const videoFilmstrip = document.getElementById("videoFilmstrip");
+const featuredVideoTitle = document.getElementById("featuredVideoTitle");
+
+const videoTitles = [
+  "Birlikte Geçen Tatlı Bir An",
+  "Gülüşünün Yankılandığı Gün",
+  "Ömre Bedel Bir Hatıra",
+  "Sessiz ve Huzurlu Bir Bakış",
+  "Beraber Olduğumuz O Güzel Gün",
+  "Kalbimde Yeri Ayrı Olan Klip",
+  "Neşenin En Saf Hali",
+  "Seninle Her Yer Cennet",
+  "Sonsuzluğa Atılan Bir Adım",
+  "Gözlerinin İçinde Kaybolduğum An",
+  "Kahkahalarımızın Birleştiği Gün",
+  "Bizim En Güzel Hikayemiz",
+  "Yollar, Şarkılar ve Sen",
+  "Kalbimin Ritmini Değiştiren Gülüşün",
+  "Sonsuza Dek Yan Yana"
+];
+
+function setMainVideo(index, shouldPlay = false) {
+  if (!mainFeaturedVideo || !videos[index]) return;
+  mainFeaturedVideo.src = videos[index];
+  mainFeaturedVideo.muted = true; // Arka plan şarkısı ile çakışmaması için varsayılan sessiz
+  mainFeaturedVideo.load();
+  if (shouldPlay) {
+    mainFeaturedVideo.play().catch(() => {});
+  }
+  if (featuredVideoTitle) {
+    featuredVideoTitle.textContent = videoTitles[index % videoTitles.length];
+  }
+
+  // Filmstrip kart aktifliğini güncelle
+  document.querySelectorAll(".filmstrip-card").forEach((c, i) => {
+    if (i === index) c.classList.add("active");
+    else c.classList.remove("active");
+  });
+}
+
+if (videoFilmstrip && videos.length > 0) {
+  videoFilmstrip.innerHTML = "";
+  videos.forEach((vidSrc, idx) => {
+    const card = document.createElement("div");
+    card.className = `filmstrip-card ${idx === 0 ? "active" : ""}`;
+    card.innerHTML = `
+      <video src="${vidSrc}" muted playsinline preload="metadata"></video>
+      <div class="filmstrip-overlay">▶</div>
+    `;
+    card.addEventListener("click", () => setMainVideo(idx, true));
+    videoFilmstrip.appendChild(card);
+  });
+
+  // İlk videoyu sadece hazırla, otomatik çalma (şarkı ile çakışmaması için)
+  setMainVideo(0, false);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REASONS, SENTIMENTS, TIMELINE & PROMISES
+   ═══════════════════════════════════════════════════════════════════════════ */
+const reasonsGlassGrid = document.getElementById("reasonsGlassGrid");
+if (reasonsGlassGrid) {
+  reasonsGlassGrid.innerHTML = loveReasons.map((r, i) => {
+    const isFeatured = (i === 0 || i === 3) ? "featured-bento" : "";
+    return `
+      <div class="reason-card ${isFeatured}">
+        <div class="reason-top">
+          <div class="reason-icon-wrap">
+            <span class="reason-icon">${r.icon}</span>
+          </div>
+          <span class="reason-num">0${i + 1}</span>
+        </div>
+        <h3 class="reason-title">${r.title}</h3>
+        <p class="reason-desc">${r.text}</p>
+      </div>
+    `;
+  }).join("");
+}
+
+const sentimentChips = document.getElementById("sentimentChips");
+if (sentimentChips) {
+  sentimentChips.innerHTML = sentimentQuotes.map(q => `
+    <span class="sentiment-chip">${q} ❦</span>
+  `).join("");
+}
+
+const goldenTimeline = document.getElementById("goldenTimeline");
+if (goldenTimeline) {
+  goldenTimeline.innerHTML = milestones.map(m => {
+    const isProposal = m.date.includes("26 Haziran") || m.title.includes("Evet");
+    return `
+      <div class="timeline-milestone ${isProposal ? "proposal-milestone" : ""}">
+        <div class="timeline-node-pin"></div>
+        <div class="timeline-content-box">
+          <span class="t-date">${m.date}</span>
+          <h4 class="t-title">${m.title}</h4>
+          <p class="t-text">${m.text}</p>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+const promisesRow = document.getElementById("promisesRow");
+if (promisesRow) {
+  promisesRow.innerHTML = promises.map(p => `
+    <div class="promise-item">
+      <h4>${p.title}</h4>
+      <p>${p.text}</p>
+    </div>
+  `).join("");
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   GERÇEK THREE.JS WEBGL 3D MÜCEVHER KUTUSU & SİNEMATİK MODAL
+   ═══════════════════════════════════════════════════════════════════════════ */
+let threeLidPivot = null;
+let threeRingMesh = null;
+let threeSparkleLight = null;
+let is3DBoxOpen = false;
+let targetLidAngle = 0;
+let currentLidAngle = 0;
+
+function init3DRingBox() {
+  const container = document.getElementById("threeBoxContainer");
+  if (!container || typeof THREE === "undefined") return;
+
+  const width = container.clientWidth || 320;
+  const height = container.clientHeight || 280;
+
+  // Scene & Camera
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+  camera.position.set(0, 3.2, 5.8);
+  camera.lookAt(0, 0.2, 0);
+
+  // Renderer
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.innerHTML = "";
+  container.appendChild(renderer.domElement);
+
+  // Işıklar
+  const ambientLight = new THREE.AmbientLight(0xfff0f5, 0.85);
+  scene.add(ambientLight);
+
+  const mainLight = new THREE.DirectionalLight(0xfff6e6, 1.4);
+  mainLight.position.set(4, 8, 5);
+  mainLight.castShadow = true;
+  scene.add(mainLight);
+
+  const goldRimLight = new THREE.PointLight(0xd4af37, 1.2, 10);
+  goldRimLight.position.set(-3, 2, -2);
+  scene.add(goldRimLight);
+
+  threeSparkleLight = new THREE.PointLight(0xffffff, 0, 4);
+  threeSparkleLight.position.set(0, 1.2, 0);
+  scene.add(threeSparkleLight);
+
+  // Materyaller
+  const velvetMat = new THREE.MeshStandardMaterial({
+    color: 0x480e1b, // Lüks derin şarap kadifesi
+    roughness: 0.65,
+    metalness: 0.1,
+  });
+
+  const velvetDarkMat = new THREE.MeshStandardMaterial({
+    color: 0x24050d,
+    roughness: 0.8,
+    metalness: 0.05,
+  });
+
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xd4af37,
+    roughness: 0.25,
+    metalness: 0.85,
+  });
+
+  const diamondMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    emissive: 0x223344,
+    roughness: 0.05,
+    metalness: 0.1,
+    transmission: 0.85,
+    ior: 2.4,
+    reflectivity: 0.9,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.1,
+  });
+
+  // Ana Grup
+  const boxRoot = new THREE.Group();
+  scene.add(boxRoot);
+
+  const boxW = 2.4, boxH = 0.9, boxD = 2.4;
+
+  // 1. Kutu Tabanı (Base)
+  const baseGeo = new THREE.BoxGeometry(boxW, boxH, boxD);
+  const baseMesh = new THREE.Mesh(baseGeo, velvetMat);
+  baseMesh.position.y = 0;
+  baseMesh.castShadow = true;
+  baseMesh.receiveShadow = true;
+  boxRoot.add(baseMesh);
+
+  // Altın Taban Şeridi
+  const goldTrimGeo = new THREE.BoxGeometry(boxW + 0.04, 0.08, boxD + 0.04);
+  const goldTrim = new THREE.Mesh(goldTrimGeo, goldMat);
+  goldTrim.position.y = boxH / 2 - 0.04;
+  boxRoot.add(goldTrim);
+
+  // İç Kadife Yastık (Cushion)
+  const cushionGeo = new THREE.CylinderGeometry(0.85, 0.85, 0.25, 32);
+  const cushionMesh = new THREE.Mesh(cushionGeo, velvetDarkMat);
+  cushionMesh.position.y = boxH / 2 + 0.02;
+  boxRoot.add(cushionMesh);
+
+  // 2. 3D Pırlanta Tektaş Yüzük
+  const ringGroup = new THREE.Group();
+  ringGroup.position.set(0, boxH / 2 + 0.42, 0);
+
+  // Yüzük Halkası (Band)
+  const ringBandGeo = new THREE.TorusGeometry(0.38, 0.055, 20, 48);
+  const ringBandMesh = new THREE.Mesh(ringBandGeo, goldMat);
+  ringBandMesh.rotation.y = Math.PI / 4;
+  ringGroup.add(ringBandMesh);
+
+  // Pırlanta Taşı (Diamond Gem)
+  const diamondGeo = new THREE.OctahedronGeometry(0.24, 2);
+  threeRingMesh = new THREE.Mesh(diamondGeo, diamondMat);
+  threeRingMesh.position.y = 0.44;
+  threeRingMesh.scale.set(1.1, 1.35, 1.1);
+  ringGroup.add(threeRingMesh);
+
+  // Tırnaklar (Prongs)
+  for (let i = 0; i < 4; i++) {
+    const prongGeo = new THREE.CylinderGeometry(0.018, 0.018, 0.18, 12);
+    const prong = new THREE.Mesh(prongGeo, goldMat);
+    const angle = (i * Math.PI) / 2 + Math.PI / 4;
+    prong.position.set(Math.cos(angle) * 0.14, 0.38, Math.sin(angle) * 0.14);
+    ringGroup.add(prong);
+  }
+
+  boxRoot.add(ringGroup);
+
+  // 3. Menteşeli Kapak (Lid with Pivot)
+  const lidH = 0.85;
+  threeLidPivot = new THREE.Group();
+  threeLidPivot.position.set(0, boxH / 2, -boxD / 2); // Arka menteşe noktası
+  boxRoot.add(threeLidPivot);
+
+  const lidMeshGeo = new THREE.BoxGeometry(boxW, lidH, boxD);
+  const lidMesh = new THREE.Mesh(lidMeshGeo, velvetMat);
+  lidMesh.position.set(0, lidH / 2, boxD / 2);
+  lidMesh.castShadow = true;
+  threeLidPivot.add(lidMesh);
+
+  // Kapak Altın Kurdelesi
+  const lidRibbonGeo = new THREE.BoxGeometry(0.22, lidH + 0.02, boxD + 0.02);
+  const lidRibbon = new THREE.Mesh(lidRibbonGeo, goldMat);
+  lidRibbon.position.set(0, lidH / 2, boxD / 2);
+  threeLidPivot.add(lidRibbon);
+
+  // Kapak Altın Arması / Monogram
+  const crestGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.06, 32);
+  const crest = new THREE.Mesh(crestGeo, goldMat);
+  crest.position.set(0, lidH + 0.02, boxD / 2);
+  crest.rotation.x = Math.PI / 2;
+  threeLidPivot.add(crest);
+
+  // Mouse / Touch Tilt Etkileşimi
+  let targetRotX = 0.12;
+  let targetRotY = -0.35;
+  let mouseOver = false;
+
+  container.addEventListener("mouseenter", () => (mouseOver = true));
+  container.addEventListener("mouseleave", () => {
+    mouseOver = false;
+    targetRotX = 0.12;
+    targetRotY = -0.35;
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!mouseOver) return;
+    const rect = container.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    targetRotY = -0.35 + x * 0.9;
+    targetRotX = 0.12 + y * 0.5;
+  });
+
+  // Render Döngüsü
+  let clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const delta = clock.getDelta();
+
+    // Kapağın açılma/kapanma yumuşak geçişi (lerp)
+    currentLidAngle += (targetLidAngle - currentLidAngle) * 0.12;
+    if (threeLidPivot) {
+      threeLidPivot.rotation.x = currentLidAngle;
+    }
+
+    // Kutu rotasyonu
+    boxRoot.rotation.y += (targetRotY - boxRoot.rotation.y) * 0.08;
+    boxRoot.rotation.x += (targetRotX - boxRoot.rotation.x) * 0.08;
+
+    // Pırlantanın kendi etrafında ışıltılı dönüşü
+    if (threeRingMesh) {
+      threeRingMesh.rotation.y += delta * 1.2;
+    }
+
+    // Pırlanta ışık şiddeti
+    if (threeSparkleLight) {
+      const targetIntensity = is3DBoxOpen ? 2.5 : 0;
+      threeSparkleLight.intensity += (targetIntensity - threeSparkleLight.intensity) * 0.1;
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+function open3DRingBox() {
+  is3DBoxOpen = true;
+  targetLidAngle = -Math.PI * 0.68; // Kapağı 120 derece geriye aç
+
+  // Kutu açıldıktan hemen sonra tam ekran sinematik teklif modalı açılır
+  setTimeout(() => {
+    if (proposalCinematicModal) {
+      proposalCinematicModal.showModal();
+      spawnCelebrationShower(45);
+    }
+  }, 420);
+}
+
+function close3DRingBox() {
+  is3DBoxOpen = false;
+  targetLidAngle = 0; // Kapağı yumuşakça kapat
+  if (proposalCinematicModal) {
+    proposalCinematicModal.close();
+  }
+}
+
+// Event Listeners
+const solitaireRingClickTarget = document.getElementById("solitaireRingClickTarget");
+const openProposalModalBtn = document.getElementById("openProposalModalBtn");
+const proposalCinematicModal = document.getElementById("proposalCinematicModal");
+const closeProposalModalBtn = document.getElementById("closeProposalModalBtn");
+const dismissProposalModalBtn = document.getElementById("dismissProposalModalBtn");
+const proposalModalBackdrop = document.getElementById("proposalModalBackdrop");
+const triggerHeartShowerBtn = document.getElementById("triggerHeartShowerBtn");
+
+function spawnCelebrationShower(count = 35) {
+  const symbols = ["💖", "💍", "❤️", "✨", "🌸", "✦", "❦", "💎", "🌹"];
+  const container = (proposalCinematicModal && proposalCinematicModal.open) ? proposalCinematicModal : document.body;
+
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const p = document.createElement("div");
+      p.className = "celebration-particle";
+      p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      p.style.left = `${Math.random() * 92 + 4}vw`;
+      p.style.top = "-40px";
+      const duration = 2.2 + Math.random() * 2.2;
+      const dx = (Math.random() - 0.5) * 180;
+      p.style.setProperty("--dx", `${dx}px`);
+      p.style.animationDuration = `${duration}s`;
+      container.appendChild(p);
+
+      setTimeout(() => p.remove(), duration * 1000 + 200);
+    }, i * 45);
+  }
+}
+
+if (solitaireRingClickTarget) {
+  solitaireRingClickTarget.addEventListener("click", open3DRingBox);
+}
+
+if (openProposalModalBtn) {
+  openProposalModalBtn.addEventListener("click", open3DRingBox);
+}
+
+if (closeProposalModalBtn) {
+  closeProposalModalBtn.addEventListener("click", close3DRingBox);
+}
+
+if (dismissProposalModalBtn) {
+  dismissProposalModalBtn.addEventListener("click", close3DRingBox);
+}
+
+if (proposalModalBackdrop) {
+  proposalModalBackdrop.addEventListener("click", close3DRingBox);
+}
+
+if (triggerHeartShowerBtn) {
+  triggerHeartShowerBtn.addEventListener("click", () => {
+    spawnCelebrationShower(50);
+  });
+}
+
+// Three.js Başlatma
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init3DRingBox);
+} else {
+  init3DRingBox();
+}
+
+
+
+
