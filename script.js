@@ -6,6 +6,31 @@
 const RELATIONSHIP_START = "2026-03-21T00:00:00+03:00";
 const PROPOSAL_DATE = "2026-06-26T00:00:00+03:00";
 
+// Her ayın 21'ini küçük bir kutlamaya dönüştür.
+function updateAnniversaryNote() {
+  const now = new Date();
+  const day = now.getDate();
+  const title = document.getElementById("anniversaryTitle");
+  const eyebrow = document.getElementById("anniversaryEyebrow");
+  const message = document.getElementById("anniversaryMessage");
+  const countdown = document.getElementById("anniversaryCountdown");
+  if (!title || !eyebrow || !message || !countdown) return;
+  if (day === 21) {
+    const start = new Date(2026, 2, 21);
+    const months = Math.max(0, (now.getFullYear() - start.getFullYear()) * 12 + now.getMonth() - start.getMonth());
+    eyebrow.textContent = "BUGÜN BİZİM KÜÇÜK BAYRAMIMIZ";
+    title.innerHTML = `Bir ${months}. ayımız daha… <em>İyi ki biz.</em>`;
+    message.textContent = "Takvim yine bizim için durdu sevgilim. Birlikte biriktirdiğimiz her ana, daha nice güzel aylara.";
+    countdown.textContent = "21’imiz kutlu olsun ♥";
+    document.getElementById("monthlyAnniversary")?.classList.add("is-celebration-day");
+  } else {
+    const next = new Date(now.getFullYear(), now.getMonth() + (day > 21 ? 1 : 0), 21);
+    const days = Math.ceil((next - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    countdown.textContent = `Bir sonraki 21’imize ${days} gün`;
+  }
+}
+updateAnniversaryNote();
+
 // Fallback Görseller
 const fallbackImages = [
   "images/14B9C03C-0E35-4B92-97BA-5F5F65AF3C15_4_5005_c.jpeg",
